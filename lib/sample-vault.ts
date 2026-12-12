@@ -7,617 +7,619 @@ type Spec = {
   content: string
 }
 
+export const SAMPLE_HOME_TITLE = "Workshop map"
+
 const SPECS: Spec[] = [
   {
     id: "karta",
-    title: "Карта мастерской",
+    title: SAMPLE_HOME_TITLE,
     folder: "",
     content: `
-# Карта мастерской
+# Workshop map
 
-Четыре двери в одно хранилище. Я не раскладываю жизнь по разным программам: сад, чтение и дела ссылаются друг на друга.
+Four doors into one vault. I don't split a life across different programs: the garden, the reading, and the jobs point at each other.
 
-- Как я пишу: [[Метод заметок]] и [[Граф знаний]]
-- Что растёт: [[Лесной сад]]
-- Что читаю: [[Книжная полка]]
-- Сезон: [[Грядка у южной стены]]
+- How I write: [[Note method]] and [[Knowledge graph]]
+- What grows: [[Forest garden]]
+- What I read: [[Bookshelf]]
+- The season: [[South wall bed]]
 
-[[Маша]] держит компост и разговор с соседями. [[Игорь]] смотрит за яблоней и поливом. Всё, что ещё не стало заметкой, лежит в [[Открытые вопросы]].
+[[Masha]] keeps the compost and the talk with the neighbors. [[Igor]] watches the apple tree and the watering. Anything that is not a note yet sits in [[Open questions]].
 
-#карта
+#map
 `,
   },
   {
     id: "metod",
-    title: "Метод заметок",
-    folder: "Методы",
+    title: "Note method",
+    folder: "Methods",
     content: `
-# Метод заметок
+# Note method
 
-Заметка стоит того, чтобы её найти через полгода. Поэтому я пишу короткими кусками и сразу ставлю связь, а не складываю дневник в один длинный файл.
+A note is worth writing if I can find it in six months. So I write short pieces and add the link immediately, instead of dropping a diary into one long file.
 
-Опора на [[Цеттелькастен]]: одна мысль, свои словами, ссылка наружу. [[Карты содержания]] собирают двери в темы. [[Атомарные заметки]] не дают абзацу тащить за собой три разных разговора. [[Постоянные заметки]] остаются, дневниковые черновики нет.
+The base is [[Zettelkasten]]: one idea, in my own words, with a link outward. [[Maps of content]] are the doors into topics. [[Atomic notes]] stop one paragraph from dragging three conversations with it. [[Permanent notes]] stay. Diary drafts do not.
 
-Книга, с которой это началось: [[Как делать полезные заметки]] [[Зёнке Аренс]]. Как связи выглядят целиком, я смотрю в [[Граф знаний]].
+The book this started from: [[How to Take Smart Notes]] [[Sönke Ahrens]]. I look at [[Knowledge graph]] when I want the links as a whole.
 
-#метод
+#method
 `,
   },
   {
     id: "zettel",
-    title: "Цеттелькастен",
-    folder: "Методы",
+    title: "Zettelkasten",
+    folder: "Methods",
     content: `
-# Цеттелькастен
+# Zettelkasten
 
-Ящик карточек, только карточка знает, с кем она говорит. Номер был адресом. Сейчас адрес — название, а связь пишется как [[Атомарные заметки]].
+A box of cards, except the card knows who it is talking to. The number used to be the address. Now the address is the title, and the link is written as [[Atomic notes]].
 
-Правило, которое я взял у [[Зёнке Аренс]]: не копировать источник, а записать, зачем эта мысль нужна следующей заметке. [[Постоянные заметки]] поэтому короткие. [[Метод заметок]] — это тот же ящик, только в саду и в проектах, не только в чтении.
+The rule I took from [[Sönke Ahrens]]: don't copy the source. Write why the next note needs this idea. That is why [[Permanent notes]] stay short. [[Note method]] is the same box, in the garden and in projects, not only in reading.
 
-[[Как делать полезные заметки]] остаётся инструкцией, когда я снова начинаю писать простыни.
+[[How to Take Smart Notes]] is still the manual for the days I start writing sheets again.
 
-#метод
+#method
 `,
   },
   {
     id: "moc",
-    title: "Карты содержания",
-    folder: "Методы",
+    title: "Maps of content",
+    folder: "Methods",
     content: `
-# Карты содержания
+# Maps of content
 
-Карта не заменяет заметки. Она говорит, с какой двери входить.
+A map does not replace the notes. It says which door to use.
 
-[[Карта мастерской]] — дверь всего хранилища. Дальше у каждой темы своя: [[Лесной сад]], [[Книжная полка]], [[Грядка у южной стены]]. Если карта разрослась на два экрана, тему пора делить, а не уплотнять список.
+[[Workshop map]] is the door into the whole vault. Each topic has its own after that: [[Forest garden]], [[Bookshelf]], [[South wall bed]]. If a map grows to two screens, split the topic. Don't pack the list tighter.
 
-[[Метод заметок]] держит карты редкими. Карта, которая ссылается на всё, не ориентирует ни в чём.
+[[Note method]] keeps maps rare. A map that links to everything orients you to nothing.
 
-#метод
+#method
 `,
   },
   {
     id: "atom",
-    title: "Атомарные заметки",
-    folder: "Методы",
+    title: "Atomic notes",
+    folder: "Methods",
     content: `
-# Атомарные заметки
+# Atomic notes
 
-Одна заметка — один спорный тезис или одно наблюдение, которое можно процитировать целиком.
+One note is one claim worth arguing, or one observation you can quote whole.
 
-Если в тексте появляются «и ещё» и «отдельно», это уже две заметки. Я режу, оставляю ссылку и не боюсь короткого файла. [[Постоянные заметки]] живут именно так. [[Обратные ссылки]] потом показывают, что коротышка оказалась нужна в трёх местах.
+If the text grows an "and also" and a "separately", that is already two notes. I cut, leave a link, and don't fear a short file. [[Permanent notes]] live that way. [[Backlinks]] later show that the short one was needed in three places.
 
-В [[Цеттелькастен]] длинная выписка из книги — сырьё, не карточка.
+In a [[Zettelkasten]], a long extract from a book is raw material, not a card.
 
-#метод
+#method
 `,
   },
   {
     id: "backlinks",
-    title: "Обратные ссылки",
-    folder: "Методы",
+    title: "Backlinks",
+    folder: "Methods",
     content: `
-# Обратные ссылки
+# Backlinks
 
-Ссылка вперёд — это обещание. Обратная ссылка — доказательство, что обещание кто-то принял.
+A forward link is a promise. A backlink is proof that someone took the promise.
 
-Когда пишу про [[Атомарные заметки]], я не обязан помнить все места, где мысль уже звучала. Список входящих связей делает это за меня. Если входящих нет и исходящих нет, заметка сирота: либо рано, либо она не нужна.
+When I write about [[Atomic notes]], I don't have to remember every place the idea already showed up. The incoming list does that. If nothing comes in and nothing goes out, the note is an orphan: either it is early, or it is not needed.
 
-[[Граф знаний]] показывает то же самое рисунком. [[Метод заметок]] без обратных связей быстро превращается в папку с файлами.
+[[Knowledge graph]] shows the same thing as a picture. [[Note method]] without backlinks turns into a folder of files.
 
-#метод
+#method
 `,
   },
   {
     id: "permanent",
-    title: "Постоянные заметки",
-    folder: "Методы",
+    title: "Permanent notes",
+    folder: "Methods",
     content: `
-# Постоянные заметки
+# Permanent notes
 
-Постоянная заметка написана так, будто её прочитает другой человек: без «сегодня», без «как я уже говорил выше».
+A permanent note is written as if another person will read it: no "today", no "as I said above".
 
-Черновик сезона может ссылаться на погоду. Постоянная заметка забирает из него только то, что переживёт октябрь. Поэтому [[Журнал сезона]] кормит [[Цеттелькастен]], но сам журналом и остаётся.
+A season draft can mention the weather. A permanent note takes from it only what will still be true in October. So [[Season journal]] feeds [[Zettelkasten]], and stays a journal.
 
-[[Атомарные заметки]] — форма. Постоянство — тон.
+[[Atomic notes]] are the shape. Permanence is the tone.
 
-#метод
+#method
 `,
   },
   {
     id: "graph",
-    title: "Граф знаний",
-    folder: "Методы",
+    title: "Knowledge graph",
+    folder: "Methods",
     content: `
-# Граф знаний
+# Knowledge graph
 
-Граф — это не украшение. Узел больше, когда через него проходит больше разговоров. Гроздь — это тема, которая держится вместе. Мост — заметка, без которой две темы разъедутся. Точка на отшибе — либо будущая мысль, либо мусор.
+The graph is not decoration. A node grows when more conversations pass through it. A cluster is a topic that holds together. A bridge is a note that two topics would drift apart without. A dot off to the side is either a future idea or junk.
 
-Я проверяю хранилище так: открываю весь граф, потом окрестность [[Карта мастерской]], потом окрестность одной спорной заметки. [[Обратные ссылки]] читаются списком, граф читается формой.
+I check the vault like this: open the whole graph, then the neighborhood of [[Workshop map]], then the neighborhood of one note I am unsure about. [[Backlinks]] are read as a list. The graph is read as a shape.
 
-[[Сироты и призраки]] — две дыры, которые на рисунке видны сразу. [[Метод заметок]] без этого обзора снова тонет в списке файлов.
+[[Orphans and ghosts]] are two holes you can see in the drawing at once. [[Note method]] without that view sinks back into a file list.
 
-#метод
+#method
 `,
   },
   {
     id: "orphans",
-    title: "Сироты и призраки",
-    folder: "Методы",
+    title: "Orphans and ghosts",
+    folder: "Methods",
     content: `
-# Сироты и призраки
+# Orphans and ghosts
 
-Сирота ни на кого не ссылается, и на неё никто не ссылается. Иногда это свежая мысль. Чаще — заметка, которую я забыл вплести.
+An orphan links to nobody, and nobody links to it. Sometimes that is a fresh idea. More often it is a note I forgot to weave in.
 
-Призрак — ссылка на название, которого ещё нет. Это честная дыра: я уже знаю, что мысль нужна, но не написал её. Призраки этого хранилища: [[Микориза]], [[Дождевые черви]], [[Глубокая работа]].
+A ghost is a link to a title that does not exist yet. An honest hole: I already know the idea is needed, and I have not written it. The ghosts in this vault: [[Mycorrhiza]], [[Earthworms]], [[Deep work]].
 
-[[Граф знаний]] рисует призрака пустым кружком. Пока круг пустой, вопрос открыт.
+[[Knowledge graph]] draws a ghost as an empty circle. While the circle is empty, the question is open.
 
-#метод
+#method
 `,
   },
   {
     id: "open",
-    title: "Открытые вопросы",
-    folder: "Методы",
+    title: "Open questions",
+    folder: "Methods",
     content: `
-# Открытые вопросы
+# Open questions
 
-Сюда попадает то, что уже влияет на дела, но ещё не стало собственной заметкой.
+This is where things land that already affect the work and are not their own notes yet.
 
-- Как грибы в почве кормят яблоню: [[Микориза]]. Пока это дыра рядом с [[Почва]].
-- Кто реально ворочает компост, если не я: [[Дождевые черви]].
-- Куда девается внимание после обеда: [[Глубокая работа]]. Это уже спор с заметкой [[Внимание]].
-- Успею ли закрыть сезон до холода: [[Грядка у южной стены]].
+- How the fungi in the soil feed the apple tree: [[Mycorrhiza]]. For now that is a hole next to [[Soil]].
+- Who actually turns the compost if I don't: [[Earthworms]].
+- Where attention goes after lunch: [[Deep work]]. That is already an argument with [[Attention]].
+- Whether I will close the season before the cold: [[South wall bed]].
 
-Вопрос удаляется отсюда в тот день, когда у него появляется свой текст.
+A question leaves this note on the day it gets its own text.
 
-#метод
+#method
 `,
   },
   {
     id: "forest",
-    title: "Лесной сад",
-    folder: "Сад",
+    title: "Forest garden",
+    folder: "Garden",
     content: `
-# Лесной сад
+# Forest garden
 
-Не грядки в ряд, а несколько ярусов: яблоня сверху, смородина под ней, мята и мульча у земли. Смысл в том, чтобы почва не оставалась голой, а я не таскал воду зря.
+Not beds in a row. Several layers: the apple tree on top, currant under it, mint and mulch at the ground. The point is that the soil does not stay bare, and I don't haul water for nothing.
 
-С чего держится:
-- [[Яблоня]] — каркас и тень
-- [[Смородина]] — ярус ниже
-- [[Мята]] — то, что согласна жить в полутени
-- [[Тень и свет]] — где вообще можно сажать
-- [[Почва]], [[Компост]], [[Севооборот]]
+What holds it up:
+- [[Apple tree]], the frame and the shade
+- [[Currant]], the layer below
+- [[Mint]], what is willing to live in partial shade
+- [[Shade and light]], where planting is even possible
+- [[Soil]], [[Compost]], [[Crop rotation]]
 
-Этот сезон я проверяю схему на одной полосе: [[Грядка у южной стены]]. Книжный родственник идеи — [[Сад без суеты]].
+This season I test the scheme on one strip: [[South wall bed]]. The book cousin of the idea is [[The unfussy garden]].
 
-#сад
+#garden
 `,
   },
   {
     id: "soil",
-    title: "Почва",
-    folder: "Сад",
+    title: "Soil",
+    folder: "Garden",
     content: `
-# Почва
+# Soil
 
-Почва здесь — глинистая, весной держит воду, в июле каменная. Копать каждый год я перестал. Вместо этого кормлю сверху: [[Компост]] и [[Мульча]].
+The soil here is clay. In spring it holds water. In July it is stone. I stopped digging every year. Instead I feed from the top: [[Compost]] and [[Mulch]].
 
-Мне всё ещё не хватает двух заметок, без которых разговор о почве дырявый. Кто из грибов дружит с корнями: [[Микориза]]. Кто перемешивает слой, если я не лезу лопатой: [[Дождевые черви]].
+I still lack two notes, and without them the talk about soil has holes. Which fungi befriend the roots: [[Mycorrhiza]]. Who mixes the layer if I stay out of it with a spade: [[Earthworms]].
 
-[[Лесной сад]] стоит на этом слое, а [[Севооборот]] решает, кого кормить следующим.
+[[Forest garden]] stands on this layer, and [[Crop rotation]] decides who gets fed next.
 
-#почва
+#soil
 `,
   },
   {
     id: "compost",
-    title: "Компост",
-    folder: "Сад",
+    title: "Compost",
+    folder: "Garden",
     content: `
-# Компост
+# Compost
 
-Куча за сараем. Зелёное, сухое, и не больше, чем я готов перевернуть раз в неделю. [[Маша]] приносит кофейную гущу из библиотечной кухни и следит, чтобы соседи не кидали туда хлеб.
+A pile behind the shed. Green, dry, and no more than I am willing to turn once a week. [[Masha]] brings coffee grounds from the library kitchen and watches that the neighbors don't throw bread in.
 
-Готовый компост уходит в [[Почва]] под мульчу, не в глубокую яму. Что положили и когда — пишу в [[Журнал сезона]], иначе через месяц я уверен, что переворачивал, хотя не подходил.
+Finished compost goes into [[Soil]] under the mulch, not into a deep hole. What went in, and when, I write in [[Season journal]]. Otherwise a month later I am sure I turned it, though I never went near it.
 
-[[Сад без суеты]] говорит то же самое другими словами: корми почву, а не картинку грядки. [[Мульча]] закрывает то, что компост начал.
+[[The unfussy garden]] says the same thing in other words: feed the soil, not the picture of the bed. [[Mulch]] covers what the compost started.
 
-#почва
+#soil
 `,
   },
   {
     id: "mulch",
-    title: "Мульча",
-    folder: "Сад",
+    title: "Mulch",
+    folder: "Garden",
     content: `
-# Мульча
+# Mulch
 
-Скошенная трава, картон, прошлогодние листья. Слой толстый, к стволу не прислонять.
+Cut grass, cardboard, last year's leaves. A thick layer, kept off the trunk.
 
-Зачем она мне на самом деле: не «чтобы было красиво», а чтобы [[Полив]] не испарялся к обеду и чтобы [[Почва]] не спекалась. Под [[Тень и свет]] мульча ведёт себя по-разному. В полной тени она держит слизней, на южной стороне просто спасает корни.
+What I actually want from it is not a tidy look. I want [[Watering]] that has not evaporated by lunch, and [[Soil]] that has not baked. Under [[Shade and light]] mulch behaves differently. In full shade it shelters slugs. On the south side it simply saves the roots.
 
-[[Компост]] под мульчей, не вместо неё.
+[[Compost]] goes under the mulch, not instead of it.
 
-#почва
+#soil
 `,
   },
   {
     id: "apple",
-    title: "Яблоня",
-    folder: "Сад",
+    title: "Apple tree",
+    folder: "Garden",
     content: `
-# Яблоня
+# Apple tree
 
-Старая, кривая, с южной стороны даёт нормальные плоды, с северной — листья и тень. [[Игорь]] обрезает её в марте и каждый год спорит со мной, что я оставляю слишком много волчков.
+Old and crooked. The south side gives decent fruit. The north side gives leaves and shade. [[Igor]] prunes it in March and argues every year that I leave too many water sprouts.
 
-Она задаёт [[Тень и свет]] для всей полосы и стоит на краю [[Грядка у южной стены]]. Воду получает вместе с [[Полив]], отдельно я её не балую. В схеме [[Лесной сад]] это верхний ярус: под ней нельзя сажать то, что хочет полный день.
+It sets [[Shade and light]] for the whole strip and stands at the edge of [[South wall bed]]. It drinks with the rest of the [[Watering]]. I don't spoil it on its own. In the [[Forest garden]] scheme this is the top layer: under it you cannot plant what wants a full day of sun.
 
-#сад
+#garden
 `,
   },
   {
     id: "currant",
-    title: "Смородина",
-    folder: "Сад",
+    title: "Currant",
+    folder: "Garden",
     content: `
-# Смородина
+# Currant
 
-Три куста вдоль дорожки. Чёрная даёт больше, красная честнее на вкус. Им хватает света до полудня, дальше их накрывает тень яблони, и это, кажется, к лучшему.
+Three bushes along the path. The black one yields more. The red one tastes more honest. They get light until noon. After that the apple tree's shade covers them, and that seems to be for the better.
 
-Рядом упрямо лезет [[Мята]]. Я оставляю её как живую мульчу, пока она не лезет в центр куста. Вода — из общего [[Полив]]. Сорт и год посадки записаны в [[Список семян]], чтобы я не купил четвёртый такой же куст.
+[[Mint]] keeps pushing in beside them. I leave it as living mulch until it climbs into the center of the bush. Water comes from the shared [[Watering]]. The variety and the year I planted them are in [[Seed list]], so I don't buy a fourth bush of the same kind.
 
-[[Лесной сад]] без этого среднего яруса был бы просто деревом над голой землёй.
+[[Forest garden]] without this middle layer would be a tree over bare ground.
 
-#сад
+#garden
 `,
   },
   {
     id: "mint",
-    title: "Мята",
-    folder: "Сад",
+    title: "Mint",
+    folder: "Garden",
     content: `
-# Мята
+# Mint
 
-Мята не растение, а политика. Стоит пустить, и она ведёт переговоры со всем свободным местом.
+Mint is not a plant. It is a policy. Let it in, and it negotiates with every free patch.
 
-Мне она нужна в двух ролях. В саду закрывает землю у [[Смородина]] там, где [[Тень и свет]] уже не для помидоров. На [[Курс для соседей]] это самый понятный пример: вот растение, которое кормит чай и душит соседей по грядке. Его надо сажать там, где захват — это план, а не авария.
+I need it in two roles. In the garden it covers the ground by [[Currant]], where [[Shade and light]] is no longer for tomatoes. On [[Neighbors' course]] it is the clearest example: a plant that feeds tea and smothers its neighbors in the bed. Plant it where the takeover is the plan, not an accident.
 
-#сад
+#garden
 `,
   },
   {
     id: "rotation",
-    title: "Севооборот",
-    folder: "Сад",
+    title: "Crop rotation",
+    folder: "Garden",
     content: `
-# Севооборот
+# Crop rotation
 
-На маленькой полосе «севооборот» звучит громко. На практике это три правила.
+On a small strip, "crop rotation" sounds grand. In practice it is three rules.
 
-Не сажать паслёновые на том же пятачке два года. После жадных культур — то, что кормит [[Почва]], а не только корзину. Зелень, которая быстро уходит, не считать нейтральной: она тоже ест.
+Don't plant nightshades on the same patch two years running. After greedy crops, plant what feeds [[Soil]], not only the basket. Greens that finish quickly are not neutral. They eat too.
 
-[[Список семян]] на этот год уже составлен с оглядкой на прошлый. [[Грядка у южной стены]] короткая, поэтому ошибка видна сразу. Общая схема — в [[Лесной сад]], но там многолетники, им севооборот почти не нужен.
+[[Seed list]] for this year was written with last year in view. [[South wall bed]] is short, so a mistake shows at once. The overall scheme is in [[Forest garden]], but the perennials there barely need rotation.
 
-#сад
+#garden
 `,
   },
   {
     id: "water",
-    title: "Полив",
-    folder: "Сад",
+    title: "Watering",
+    folder: "Garden",
     content: `
-# Полив
+# Watering
 
-Поливаю редко и долго. Частая лёгкая вода выращивает корни у самой поверхности, а в июле поверхность мёртвая.
+I water rarely and for a long time. Frequent light water grows roots at the surface, and in July the surface is dead.
 
-[[Мульча]] решает половину задачи. [[Яблоня]] и [[Смородина]] пьют из одной бочки, утром, пока [[Игорь]] не занял шланг. Дневной полив по листьям я бросил после одного жаркого июня.
+[[Mulch]] does half the job. [[Apple tree]] and [[Currant]] drink from one barrel, in the morning, before [[Igor]] takes the hose. I stopped watering leaves in the middle of the day after one hot June.
 
-Отдельный спор — [[Ночной полив]]: слизни против испарения. Я пока не выбрал сторону и поэтому вынес это в свою заметку, а не спрятал абзацем здесь.
+A separate argument is [[Night watering]]: slugs against evaporation. I have not picked a side, so it has its own note instead of a paragraph buried here.
 
-#вода
+#water
 `,
   },
   {
     id: "light",
-    title: "Тень и свет",
-    folder: "Сад",
+    title: "Shade and light",
+    folder: "Garden",
     content: `
-# Тень и свет
+# Shade and light
 
-Участок маленький, и свет на нём важнее сорта. До полудня открыта вся [[Грядка у южной стены]]. После двух часов [[Яблоня]] делит полосу на яркий край и серую середину.
+The plot is small, and light on it matters more than the variety. Until noon the whole [[South wall bed]] is open. After two o'clock [[Apple tree]] splits the strip into a bright edge and a gray middle.
 
-В середине живут [[Мята]] и [[Смородина]]. На ярком краю — то, что должно успеть отдать плод. [[Мульча]] на солнце толще, чем в тени: там она бережёт воду, тут под ней сыро.
+[[Mint]] and [[Currant]] live in the middle. On the bright edge, whatever has to finish its fruit. [[Mulch]] is thicker in the sun than in the shade: there it saves water, here it stays damp underneath.
 
-[[Лесной сад]] вообще про эту карту. Если посадить «как на пакетике», пакет проиграет забору.
+[[Forest garden]] is about this map. Plant "as it says on the packet" and the packet loses to the fence.
 
-#сад
+#garden
 `,
   },
   {
     id: "night",
-    title: "Ночной полив",
-    folder: "Сад",
+    title: "Night watering",
+    folder: "Garden",
     content: `
-# Ночной полив
+# Night watering
 
-Вечером вода не сгорает на листьях. Зато дорожка к утру блестит, и слизни получают приглашение.
+In the evening, water does not burn on the leaves. By morning the path shines, and the slugs have an invitation.
 
-Пока держу компромисс из [[Полив]]: лить под мульчу у корня, не по листу и не по всей дорожке. Если лето снова станет сухим в полдень, вернусь к этому выбору, а не к привычке «немного из лейки, когда вспомнил».
+For now I keep the compromise from [[Watering]]: pour under the mulch at the root, not on the leaf and not along the whole path. If summer is dry again at noon, I will come back to this choice, not to the habit of "a little from the can, when I remember".
 
-#вода
+#water
 `,
   },
   {
     id: "rain",
-    title: "Запах дождя",
-    folder: "Сад",
+    title: "Smell of rain",
+    folder: "Garden",
     content: `
-# Запах дождя
+# Smell of rain
 
-После первой майской грозы глина пахнет иначе, чем песок у реки. Мне важно запомнить сам запах, не вывод.
+After the first May storm, clay smells different from the sand by the river. I want to remember the smell itself, not a conclusion.
 
-Заметка специально ни к чему не привязана. Если через месяц она всё ещё никому не нужна, я её удалю, а не буду насильно вшивать в схему.
+This note is attached to nothing on purpose. If a month from now nobody needs it, I will delete it, not sew it into the scheme by force.
 
-#наблюдение
+#observation
 `,
   },
   {
     id: "shelf",
-    title: "Книжная полка",
-    folder: "Чтение",
+    title: "Bookshelf",
+    folder: "Reading",
     content: `
-# Книжная полка
+# Bookshelf
 
-На полке оставляю только то, что уже вошло в разговор с другими заметками. Остальное может жить в библиотеке и не занимать здесь место.
+The shelf keeps only what has already entered a conversation with other notes. The rest can live in the library and not take space here.
 
-Сейчас полка короткая:
-- [[Четыре тысячи недель]] — про время, которое не увеличивается
-- [[Сад без суеты]] — про сад, который не надо побеждать
-- [[Как делать полезные заметки]] — про то, как эта полка устроена
-- [[Внимание]] — моя собственная выжимка, не чужая книга
+The shelf is short right now:
+- [[Four Thousand Weeks]], about time that does not increase
+- [[The unfussy garden]], about a garden you don't have to defeat
+- [[How to Take Smart Notes]], about how this shelf is built
+- [[Attention]], my own extract, not someone else's book
 
-Люди на полях: [[Оливер Бёркман]] и [[Зёнке Аренс]]. Физически книги часто беру в [[Соседская библиотека]], а не покупаю.
+People in the margins: [[Oliver Burkeman]] and [[Sönke Ahrens]]. I often take the physical books from [[Neighborhood library]] instead of buying them.
 
-#чтение
+#reading
 `,
   },
   {
     id: "weeks",
-    title: "Четыре тысячи недель",
-    folder: "Чтение",
+    title: "Four Thousand Weeks",
+    folder: "Reading",
     content: `
-# Четыре тысячи недель
+# Four Thousand Weeks
 
-[[Оливер Бёркман]] считает жизнь не целями, а неделями. Четыре тысячи — это щедро, если тебе повезло. Из этой арифметики у меня выросла [[Конечность времени]]: список дел не бывает закончен, и это не сбой характера.
+[[Oliver Burkeman]] counts a life in weeks, not goals. Four thousand is generous, if you are lucky. From that arithmetic I got [[Finite time]]: a to-do list is never finished, and that is not a flaw of character.
 
-Книга стыкуется с [[Внимание]] жёстче, чем с тайм-менеджментом. Речь не о том, как успеть больше, а о том, чему сознательно не бывать.
+The book meets [[Attention]] harder than it meets time management. The question is not how to get more done. It is what you will consciously let not happen.
 
-Стоит на [[Книжная полка]] рядом с садовыми книгами не случайно. Сезон тоже короткий.
+It sits on [[Bookshelf]] next to the garden books for a reason. A season is short too.
 
-#чтение #внимание
+#reading #attention
 `,
   },
   {
     id: "lazy",
-    title: "Сад без суеты",
-    folder: "Чтение",
+    title: "The unfussy garden",
+    folder: "Reading",
     content: `
-# Сад без суеты
+# The unfussy garden
 
-Книга, которую я перечитываю весной, чтобы не начать «наводить порядок» там, где нужен [[Компост]]. Главная мысль простая: сад кормит того, кто перестал с ним соревноваться.
+A book I reread in spring so I don't start "tidying up" where what is needed is [[Compost]]. The main idea is simple: the garden feeds the person who stopped competing with it.
 
-Отсюда вырос [[Лесной сад]] — не как копия картинок, а как разрешение не вскапывать. [[Маша]] дала мне свой экземпляр, заложенный чеками из магазина семян. На [[Курс для соседей]] мы читаем из неё одну главу, не всю: про почву, которую не видно.
+[[Forest garden]] grew out of that, not as a copy of the pictures, but as permission not to dig. [[Masha]] gave me her copy, stuffed with receipts from the seed shop. On [[Neighbors' course]] we read one chapter from it, not the whole book: the chapter about soil you cannot see.
 
-Живёт на [[Книжная полка]].
+It lives on [[Bookshelf]].
 
-#чтение #сад
+#reading #garden
 `,
   },
   {
     id: "how-notes",
-    title: "Как делать полезные заметки",
-    folder: "Чтение",
+    title: "How to Take Smart Notes",
+    folder: "Reading",
     content: `
-# Как делать полезные заметки
+# How to Take Smart Notes
 
-[[Зёнке Аренс]] написал книгу не про приложение, а про то, что заметка должна быть полезна следующей заметке. Я возвращаюсь к ней, когда хранилище снова становится архивом цитат.
+[[Sönke Ahrens]] wrote a book not about an app, but about a note having to be useful to the next note. I come back to it when the vault turns into an archive of quotations again.
 
-Из неё вынуты [[Цеттелькастен]] и почти весь [[Метод заметок]]. На [[Книжная полка]] она стоит не как мотивация, а как инструкция, которую можно открыть на нужной главе.
+[[Zettelkasten]] and almost all of [[Note method]] were pulled out of it. On [[Bookshelf]] it stands as a manual you can open to the chapter you need, not as motivation.
 
-Экземпляр общий: его же берём в [[Соседская библиотека]], когда кто-то из курса просит «ту книгу про карточки».
+The copy is shared. We take the same one from [[Neighborhood library]] when someone on the course asks for "that book about cards".
 
-#чтение #метод
+#reading #method
 `,
   },
   {
     id: "burkeman",
-    title: "Оливер Бёркман",
-    folder: "Чтение",
+    title: "Oliver Burkeman",
+    folder: "Reading",
     content: `
-# Оливер Бёркман
+# Oliver Burkeman
 
-Автор [[Четыре тысячи недель]]. Мне важна не биография, а развилка, которую он устраивает: либо ты притворяешься, что успеешь всё интересное, либо выбираешь и живёшь с потерями.
+Author of [[Four Thousand Weeks]]. I don't need the biography. I need the fork he sets up: either you pretend you will get to everything interesting, or you choose and live with the losses.
 
-Эта развилка повторяется в [[Внимание]] и в [[Конечность времени]]. В саду она звучит так: одна грядка, доведённая до конца, вместо четырёх начатых в мае.
+That fork shows up again in [[Attention]] and in [[Finite time]]. In the garden it sounds like this: one bed finished, instead of four started in May.
 
-#чтение
+#reading
 `,
   },
   {
     id: "ahrens",
-    title: "Зёнке Аренс",
-    folder: "Чтение",
+    title: "Sönke Ahrens",
+    folder: "Reading",
     content: `
-# Зёнке Аренс
+# Sönke Ahrens
 
-Автор [[Как делать полезные заметки]]. Я выписал у него не систему папок, а запрет: не хранить чужие формулировки там, где должно стоять собственное решение.
+Author of [[How to Take Smart Notes]]. What I copied from him was not a folder system. It was a ban: don't store someone else's wording where your own decision should stand.
 
-Поэтому [[Цеттелькастен]] в этом хранилище почти без цитат. [[Метод заметок]] — местная версия его правил, с граблями и с компостом, которые ему были не интересны.
+That is why [[Zettelkasten]] in this vault has almost no quotations. [[Note method]] is a local version of his rules, with a rake and with compost, which did not interest him.
 
-#чтение #метод
+#reading #method
 `,
   },
   {
     id: "attention",
-    title: "Внимание",
-    folder: "Чтение",
+    title: "Attention",
+    folder: "Reading",
     content: `
-# Внимание
+# Attention
 
-Внимание кончается раньше времени. Я путаю это с усталостью и открываю ещё одну вкладку.
+Attention runs out before time does. I mix that up with tiredness and open another tab.
 
-[[Четыре тысячи недель]] и [[Оливер Бёркман]] описывают это как выбор, а не как провал продуктивности. [[Конечность времени]] — практическое следствие: в дне есть место одному глубокому куску, не трём.
+[[Four Thousand Weeks]] and [[Oliver Burkeman]] describe it as a choice, not as a productivity failure. [[Finite time]] is the practical consequence: a day has room for one deep piece, not three.
 
-Мне не хватает отдельной заметки про то, как защищать этот кусок, а не только замечать, что он съеден. Пока это дыра: [[Глубокая работа]].
+I still lack a separate note on how to protect that piece, not only how to notice it got eaten. For now that is a hole: [[Deep work]].
 
-#внимание
+#attention
 `,
   },
   {
     id: "finite",
-    title: "Конечность времени",
-    folder: "Чтение",
+    title: "Finite time",
+    folder: "Reading",
     content: `
-# Конечность времени
+# Finite time
 
-Сезон, книга и день устроены одинаково: они кончаются, даже если список нет.
+A season, a book, and a day are built the same way: they end, even if the list does not.
 
-Из [[Внимание]] я забираю одно правило в [[Журнал сезона]]. В воскресенье вычёркиваю не сделанное, а то, чему я разрешаю не случиться. [[Четыре тысячи недель]] даёт этому тон. [[Оливер Бёркман]] не обещает, что после выбора станет легче. Станет уже.
+From [[Attention]] I take one rule into [[Season journal]]. On Sunday I cross out not what I failed to do, but what I allow not to happen. [[Four Thousand Weeks]] sets the tone. [[Oliver Burkeman]] does not promise that choosing will make it easier. It will make it narrower.
 
-#внимание
+#attention
 `,
   },
   {
     id: "bed",
-    title: "Грядка у южной стены",
-    folder: "Проекты",
+    title: "South wall bed",
+    folder: "Projects",
     content: `
-# Грядка у южной стены
+# South wall bed
 
-Узкая полоса между стеной сарая и дорожкой. Это единственный проект сезона, который я имею право называть проектом. Остальное — желания.
+A narrow strip between the shed wall and the path. This is the only project of the season I am allowed to call a project. The rest are wishes.
 
-Здесь проверяю [[Лесной сад]] в маленьком размере: [[Яблоня]] даёт край тени, [[Тень и свет]] решает посадку, [[Севооборот]] не пускает меня повторить прошлый год. Семена — в [[Список семян]]. Ход работ — в [[Журнал сезона]].
+Here I test [[Forest garden]] at a small size: [[Apple tree]] gives the edge of the shade, [[Shade and light]] decides the planting, [[Crop rotation]] stops me from repeating last year. Seeds are in [[Seed list]]. The work log is [[Season journal]].
 
-[[Маша]] отвечает за то, что уходит соседям. [[Игорь]] отвечает за то, чтобы я не подвязал яблоню к забору «на неделю».
+[[Masha]] is responsible for what goes to the neighbors. [[Igor]] is responsible for me not tying the apple tree to the fence "for a week".
 
-#проект
+#project
 `,
   },
   {
     id: "course",
-    title: "Курс для соседей",
-    folder: "Проекты",
+    title: "Neighbors' course",
+    folder: "Projects",
     content: `
-# Курс для соседей
+# Neighbors' course
 
-Три вечера в библиотеке, не школа. [[Маша]] пускает нас в зал после закрытия. Я приношу с грядки то, что можно потрогать.
+Three evenings in the library, not a school. [[Masha]] lets us into the room after closing. I bring from the bed whatever can be touched.
 
-Первый вечер — [[Мята]] и разговор, почему «полезное растение» бывает сорняком. Второй — глава из [[Сад без суеты]] про почву. Третий — прогулка к [[Лесной сад]], если не льёт.
+The first evening is [[Mint]] and a talk about why a "useful plant" can be a weed. The second is a chapter from [[The unfussy garden]] about soil. The third is a walk to [[Forest garden]], if it is not pouring.
 
-Книги на вечер берём из [[Соседская библиотека]], свои экземпляры не таскаем. Курс нужен, чтобы заметки прошли через чужие вопросы. Иначе я слишком легко себе верю.
+Books for the evening come from [[Neighborhood library]]. We don't haul our own copies. The course exists so the notes pass through other people's questions. Otherwise I believe myself too easily.
 
-#проект
+#project
 `,
   },
   {
     id: "journal",
-    title: "Журнал сезона",
-    folder: "Проекты",
+    title: "Season journal",
+    folder: "Projects",
     content: `
-# Журнал сезона
+# Season journal
 
-Короткие записи: дата, что посадил, что сдохло, что съели. Это не [[Постоянные заметки]]. Здесь можно писать «сегодня» и «кажется».
+Short entries: the date, what I planted, what died, what got eaten. These are not [[Permanent notes]]. Here I can write "today" and "I think".
 
-Раз в месяц я перечитываю журнал и вынимаю то, что переживёт сезон, в отдельные карточки. [[Компост]] так и появился: три записи «куча не греется» стали одной заметкой с правилом, а не дневником жалоб.
+Once a month I reread the journal and pull out what will outlive the season into separate cards. [[Compost]] appeared that way: three entries of "the pile is not heating" became one note with a rule, not a diary of complaints.
 
-Журнал относится к [[Грядка у южной стены]] и к [[Список семян]]. Тон ему задаёт [[Конечность времени]]: сезон кончится, даже если я не допишу выводы.
+The journal belongs to [[South wall bed]] and to [[Seed list]]. [[Finite time]] sets its tone: the season will end even if I don't finish the conclusions.
 
-#проект
+#project
 `,
   },
   {
     id: "seeds",
-    title: "Список семян",
-    folder: "Проекты",
+    title: "Seed list",
+    folder: "Projects",
     content: `
-# Список семян
+# Seed list
 
-Покупаю меньше, чем хочется. Список написан после [[Севооборот]], не до него.
+I buy less than I want. The list is written after [[Crop rotation]], not before it.
 
-- Укроп и салат на светлый край
-- Фасоль туда, где в прошлом году сидели томаты
-- Новую [[Смородина]] не покупать, пока не вырежу старую
-- Мяту не покупать никогда: она уже победила
+- Dill and lettuce on the bright edge
+- Beans where the tomatoes sat last year
+- Don't buy a new [[Currant]] until I cut out the old one
+- Never buy mint: it already won
 
-Всё, что уходит в землю, отмечается в [[Журнал сезона]] в тот же день. Иначе список семян и реальность расходятся к июню. Место посадки — [[Грядка у южной стены]], не «где-нибудь у забора».
+Whatever goes into the ground is marked in [[Season journal]] the same day. Otherwise the seed list and reality diverge by June. The planting place is [[South wall bed]], not "somewhere by the fence".
 
-#проект
+#project
 `,
   },
   {
     id: "masha",
-    title: "Маша",
-    folder: "Люди",
+    title: "Masha",
+    folder: "People",
     content: `
-# Маша
+# Masha
 
-Держит [[Соседская библиотека]] и компостную политику двора. Без неё [[Компост]] был бы моей частной кучей, а [[Курс для соседей]] — разговором со стеной.
+She runs [[Neighborhood library]] and the courtyard's compost policy. Without her, [[Compost]] would be my private pile, and [[Neighbors' course]] would be a conversation with a wall.
 
-Она принесла [[Сад без суеты]] и до сих пор спрашивает, дочитал ли я главу или только заложил её смородиновым листом. На [[Грядка у южной стены]] забирает лишнее к тем, кто не сажает сам.
+She brought [[The unfussy garden]] and still asks whether I finished the chapter or only marked it with a currant leaf. On [[South wall bed]] she takes the surplus to people who don't plant themselves.
 
-С ней нельзя вести заметки как частный дневник: она читает вслух то, что я сформулировал криво.
+You can't keep notes around her like a private diary: she reads aloud whatever I phrased badly.
 
-#люди
+#people
 `,
   },
   {
     id: "igor",
-    title: "Игорь",
-    folder: "Люди",
+    title: "Igor",
+    folder: "People",
     content: `
-# Игорь
+# Igor
 
-Сосед через забор. Режет [[Яблоня]] так, будто дерево должно извиниться за каждый лишний побег. Я режу меньше и потом признаю, что он был прав в двух случаях из трёх.
+The neighbor over the fence. He cuts [[Apple tree]] as if the tree should apologize for every extra shoot. I cut less, and later admit he was right two times out of three.
 
-Следит, чтобы [[Полив]] не лился через дорожку к нему в подвал. Поэтому правила полива написаны не только для растений. В [[Журнал сезона]] его замечания попадают отдельной строкой: они короче моих и обычно верные.
+He watches that [[Watering]] does not run across the path into his basement. So the watering rules are not written only for the plants. His remarks land in [[Season journal]] as their own line: shorter than mine, and usually right.
 
-На [[Грядка у южной стены]] он отвечает за опору и за фразу «это ты опять на неделю».
+On [[South wall bed]] he is in charge of the support, and of the sentence "you're doing the week thing again".
 
-#люди
+#people
 `,
   },
   {
     id: "library",
-    title: "Соседская библиотека",
-    folder: "Люди",
+    title: "Neighborhood library",
+    folder: "People",
     content: `
-# Соседская библиотека
+# Neighborhood library
 
-Маленький зал на первом этаже, пахнет бумагой и чаем. [[Маша]] держит ключ и полку «взяли и верните».
+A small room on the ground floor. It smells of paper and tea. [[Masha]] holds the key and the shelf labeled "take it and bring it back".
 
-Здесь живёт общий экземпляр [[Как делать полезные заметки]] и то, что не обязано стоять у меня дома. [[Книжная полка]] в хранилище — это смысл. Библиотека — это место, где книгу можно отдать дальше.
+The shared copy of [[How to Take Smart Notes]] lives here, and so does whatever does not have to stand in my house. [[Bookshelf]] in the vault is the meaning. The library is the place where a book can be passed on.
 
-[[Курс для соседей]] проходит в этом зале. Если зал занят выборами или ремонтом, курса нет. Это хорошая проверка: проект, которому нужна чужая комната, не раздувается.
+[[Neighbors' course]] happens in this room. If the room is taken by an election or repairs, there is no course. That is a good test: a project that needs someone else's room does not inflate.
 
-#люди
+#people
 `,
   },
   {
     id: "saturday",
-    title: "Список на субботу",
-    folder: "Проекты",
+    title: "Saturday list",
+    folder: "Projects",
     content: `
-# Список на субботу
+# Saturday list
 
-- Заточить секатор
-- Отнести банку в библиотеку
-- Не начинать новую грядку
+- Sharpen the secateurs
+- Take the jar to the library
+- Don't start a new bed
 
-Список лежит отдельно и ни на что не ссылается. В понедельник его либо выполнили, либо вычеркнули.
+The list sits apart and links to nothing. On Monday it was either done or crossed out.
 
-#быт
+#chores
 `,
   },
 ]
@@ -626,7 +628,7 @@ export function createSampleVault(): Vault {
   const now = Date.now()
   return {
     version: 1,
-    name: "Мастерская",
+    name: "Workshop",
     origin: "sample",
     notes: SPECS.map((spec, index) => ({
       id: `sample-${spec.id}`,
@@ -642,7 +644,7 @@ export function createSampleVault(): Vault {
 export function createEmptyVault(): Vault {
   return {
     version: 1,
-    name: "Мои заметки",
+    name: "My notes",
     origin: "empty",
     notes: [],
   }

@@ -1,87 +1,87 @@
-# Нить
+# Strand
 
-Бесплатное локальное хранилище заметок с графом связей. Это самостоятельная программа в браузере: без аккаунта, без подписки и без отправки текста на сервер.
+A free local vault for notes, with a graph of the links between them. It runs in the browser on its own: no account, no subscription, and the text is not sent to a server.
 
-Заметка пишется на Markdown. Фраза `[[Другая заметка]]` становится ребром графа. `#тег` собирает тему. Если ссылка ведёт в пустоту, на графе появляется призрак — кружок заметки, которой ещё нет.
+A note is Markdown. The phrase `[[Another note]]` becomes an edge on the graph. A `#tag` gathers a topic. If a link points at nothing, the graph shows a ghost: a circle for a note that does not exist yet.
 
-## Как пользоваться
+## How to use it
 
-- **Весь граф** показывает хранилище целиком. Размер узла зависит от числа связей, цвет — от папки.
-- Наведите курсор на узел: подсветятся соседи. Двойной щелчок открывает заметку. Колесо мыши приближает, перетаскивание фона двигает полотно, перетаскивание узла закрепляет его.
-- **Вокруг заметки** оставляет только окрестность открытой заметки. Глубина 1, 2 или 3.
-- В настройках графа можно спрятать сирот, спрятать призраки, показать теги отдельными узлами, перекрасить по тегам и скачать картинку.
-- Поиск в шапке фильтрует список и приглушает на графе всё, что не совпало.
-- Данные лежат в `localStorage` этого браузера. Меню справа вверху экспортирует и импортирует JSON.
+- **Whole graph** shows the vault. Node size follows the number of links. Color follows the folder.
+- Hover a node and its neighbors light up. Double-click opens the note. The mouse wheel zooms, dragging the background moves the canvas, and dragging a node pins it.
+- **Around this note** keeps only the neighborhood of the open note. Depth 1, 2, or 3.
+- Graph settings can hide orphans, hide ghosts, show tags as their own nodes, recolor by tag, and download a picture.
+- Search in the header filters the list and dims everything on the graph that did not match.
+- Data lives in this browser's `localStorage`. The menu at the top right exports and imports JSON.
 
-При первом открытии загружается пример «Мастерская»: сад, книги, люди и метод заметок, чтобы граф сразу был живым. Его можно заменить пустым хранилищем.
+The first open loads the Workshop sample: a garden, books, people, and a note-taking method, so the graph is already alive. You can replace it with an empty vault.
 
-Клавиши: `Ctrl`/`⌘` `K` — поиск, `Ctrl`/`⌘` `N` — новая заметка, `Ctrl`/`⌘` `Shift` `G` — переключить граф и текст.
+Keys: `Ctrl`/`⌘` `K` searches, `Ctrl`/`⌘` `N` makes a note, `Ctrl`/`⌘` `Shift` `G` switches between the graph and the text.
 
-## Что нужно для запуска
+## What you need to run it
 
-Одинаково на Windows, Linux и macOS:
+The same on Windows, Linux, and macOS:
 
-- **Node.js 22 или новее** и **npm**, который ставится вместе с ним. Сам сайт открывается уже на Node.js 20.9, но `npm test` читает TypeScript встроенными средствами Node и поэтому требует 22.6 или новее.
-- Современный браузер: Chrome, Firefox, Safari или Edge. Отдельной базы, аккаунта и ключей нет: заметки остаются в `localStorage` этого браузера.
-- Свободный порт **4731**. Если он занят, сервер не стартует. Порт задан в скриптах `dev` и `start` в `package.json`.
+- **Node.js 22 or newer**, and **npm**, which is installed with it. The site itself opens on Node.js 20.9, but `npm test` reads TypeScript with Node's built-in tools and therefore needs 22.6 or newer.
+- A current browser: Chrome, Firefox, Safari, or Edge. There is no separate database, account, or key. Notes stay in this browser's `localStorage`.
+- A free port **4731**. If it is taken, the server does not start. The port is set in the `dev` and `start` scripts in `package.json`.
 
-Компилятор C++, Python и Git для запуска не нужны. Git нужен только чтобы склонировать репозиторий.
+A C++ compiler, Python, and Git are not required to run it. Git is only needed to clone the repository.
 
-Проверка после установки, в новом окне терминала:
+Check after installing, in a new terminal window:
 
 ```bash
 node -v
 npm -v
 ```
 
-`node -v` должен показать `v22` или выше.
+`node -v` should show `v22` or higher.
 
 ### Windows
 
-1. Скачайте установщик LTS с [nodejs.org](https://nodejs.org) и при установке оставьте пункт добавления Node в `PATH`. Либо в PowerShell:
+1. Download the LTS installer from [nodejs.org](https://nodejs.org) and leave the option that adds Node to `PATH` enabled. Or, in PowerShell:
 
 ```powershell
 winget install OpenJS.NodeJS.LTS
 ```
 
-2. Закройте терминал и откройте его снова, иначе `node` и `npm` не найдутся.
-3. Перейдите в каталог проекта и запустите его командами из раздела ниже. Подойдут PowerShell, cmd и терминал Windows.
+2. Close the terminal and open it again, or `node` and `npm` will not be found.
+3. Go to the project directory and run it with the commands in the section below. PowerShell, cmd, and Windows Terminal all work.
 
 ### Linux
 
-Пакет `nodejs` из репозитория дистрибутива часто старше, чем нужно. Если `node -v` меньше 22, эта установка не подойдёт.
+The `nodejs` package from a distribution repository is often older than this needs. If `node -v` is below 22, that install will not do.
 
-Поставьте Node.js 22 LTS с [nodejs.org](https://nodejs.org) (раздел Linux) или через менеджер версий [nvm](https://github.com/nvm-sh/nvm) либо [fnm](https://github.com/Schniz/fnm). После установки откройте новый терминал и снова проверьте `node -v`.
+Install Node.js 22 LTS from [nodejs.org](https://nodejs.org) (the Linux section) or through a version manager, [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm). After installing, open a new terminal and check `node -v` again.
 
 ### macOS
 
-Скачайте установщик LTS с [nodejs.org](https://nodejs.org) или, если стоит Homebrew:
+Download the LTS installer from [nodejs.org](https://nodejs.org) or, if Homebrew is installed:
 
 ```bash
 brew install node
 ```
 
-Закройте терминал и откройте его снова, затем проверьте `node -v`.
+Close the terminal and open it again, then check `node -v`.
 
-## Запуск
+## Run
 
-В каталоге проекта:
+In the project directory:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Откройте [http://127.0.0.1:4731](http://127.0.0.1:4731). Остановить сервер: `Ctrl+C` в том же терминале.
+Open [http://127.0.0.1:4731](http://127.0.0.1:4731). Stop the server with `Ctrl+C` in the same terminal.
 
-Сборка для обычного запуска без режима разработки:
+A build for an ordinary run, without the development mode:
 
 ```bash
 npm run build
 npm start
 ```
 
-Адрес тот же. Проверки:
+The address is the same. Checks:
 
 ```bash
 npm test

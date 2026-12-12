@@ -30,7 +30,7 @@ export function NoteSidebar({ notes, activeId, query, degrees, onOpen, onCreate 
       buckets.set(note.folder, list)
     }
     return [...buckets.entries()]
-      .sort((a, b) => folderLabel(a[0]).localeCompare(folderLabel(b[0]), "ru"))
+      .sort((a, b) => folderLabel(a[0]).localeCompare(folderLabel(b[0]), "en"))
       .map(([folder, items]) => ({
         folder,
         items: items.sort((a, b) => b.updatedAt - a.updatedAt),
@@ -41,18 +41,18 @@ export function NoteSidebar({ notes, activeId, query, degrees, onOpen, onCreate 
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between gap-2 px-3 py-3">
         <div>
-          <div className="text-xs tracking-wide text-muted-foreground uppercase">Заметки</div>
+          <div className="text-xs tracking-wide text-muted-foreground uppercase">Notes</div>
           <div className="text-sm">{notes.length}</div>
         </div>
         <Button size="sm" onClick={onCreate}>
           <Plus />
-          Новая
+          New
         </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-auto px-2 pb-3">
         {groups.length === 0 && (
           <div className="px-2 py-8 text-center text-sm text-muted-foreground">
-            {notes.length === 0 ? "Пока пусто. Создайте первую заметку или откройте пример." : "Ничего не нашлось."}
+            {notes.length === 0 ? "Nothing here yet. Create the first note or open the sample." : "Nothing matched."}
           </div>
         )}
         {groups.map((group) => {

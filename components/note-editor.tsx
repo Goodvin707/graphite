@@ -49,7 +49,7 @@ export function NoteEditor({
   const [title, setTitle] = useState(note.title)
   const [folder, setFolder] = useState(note.folder)
   const [cursor, setCursor] = useState(0)
-  const folders = useMemo(() => [...new Set(notes.map((item) => item.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru")), [notes])
+  const folders = useMemo(() => [...new Set(notes.map((item) => item.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en")), [notes])
 
   const query = wikiAtCursor(note.content, cursor)
   const suggestions = query
@@ -102,7 +102,7 @@ export function NoteEditor({
               }
             }}
             className="w-full bg-transparent font-serif text-2xl leading-tight outline-none"
-            aria-label="Название заметки"
+            aria-label="Note title"
           />
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <input
@@ -114,9 +114,9 @@ export function NoteEditor({
                 if (folder.trim() === note.folder) return
                 if (validateFolder(folder) || !onFolder(folder.trim())) setFolder(note.folder)
               }}
-              placeholder="Без папки"
+              placeholder="No folder"
               className="w-40 bg-transparent outline-none placeholder:text-muted-foreground"
-              aria-label="Папка"
+              aria-label="Folder"
             />
             <datalist id="nit-folders">
               {folders.map((item) => (
@@ -124,15 +124,15 @@ export function NoteEditor({
               ))}
             </datalist>
             <span>{relativeTime(note.updatedAt)}</span>
-            <span>{words} сл.</span>
+            <span>{words} {words === 1 ? "word" : "words"}</span>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1">
           {(
             [
-              ["edit", "Правка"],
-              ["split", "Оба"],
-              ["read", "Чтение"],
+              ["edit", "Edit"],
+              ["split", "Both"],
+              ["read", "Read"],
             ] as const
           ).map(([value, label]) => (
             <Button key={value} size="sm" variant={mode === value ? "secondary" : "ghost"} onClick={() => onMode(value)}>
@@ -141,9 +141,9 @@ export function NoteEditor({
           ))}
           <Button size="sm" variant="outline" onClick={onShowGraph}>
             <Network />
-            На графе
+            On the graph
           </Button>
-          <Button size="icon-sm" variant="ghost" onClick={onDelete} aria-label="Удалить заметку">
+          <Button size="icon-sm" variant="ghost" onClick={onDelete} aria-label="Delete note">
             <Trash2 />
           </Button>
         </div>
@@ -161,7 +161,7 @@ export function NoteEditor({
               onSelect={(event) => setCursor(event.currentTarget.selectionStart ?? 0)}
               onKeyUp={(event) => setCursor(event.currentTarget.selectionStart ?? 0)}
               onClick={(event) => setCursor(event.currentTarget.selectionStart ?? 0)}
-              placeholder="Пишите своими словами. Ссылка — [[Название]], тег — #тема."
+              placeholder="Write in your own words. A link is [[Title]], a tag is #topic."
               className="field-sizing-fixed h-full min-h-0 resize-none rounded-none border-0 bg-transparent px-4 py-4 text-[15px] leading-7 shadow-none focus-visible:ring-0 md:text-[15px]"
               spellCheck
             />
@@ -178,7 +178,7 @@ export function NoteEditor({
                     }}
                   >
                     {item.title}
-                    <span className="ml-2 text-xs text-muted-foreground">{item.folder || "без папки"}</span>
+                    <span className="ml-2 text-xs text-muted-foreground">{item.folder || "no folder"}</span>
                   </button>
                 ))}
               </div>
@@ -190,13 +190,13 @@ export function NoteEditor({
             {note.content.trim() ? (
               <MarkdownView content={note.content} notes={notes} onOpenWiki={onOpenWiki} onOpenTag={onOpenTag} />
             ) : (
-              <p className="text-sm text-muted-foreground">В режиме чтения здесь появится текст.</p>
+              <p className="text-sm text-muted-foreground">The reading view will show the text here.</p>
             )}
           </div>
         )}
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-white/8 px-4 py-1.5 text-[11px] text-muted-foreground">
-        <span>[[ссылка]] связывает заметки · #тег собирает тему</span>
+        <span>A [[link]] connects notes · a #tag gathers a topic</span>
         <button
           type="button"
           className="hover:text-foreground"
@@ -214,7 +214,7 @@ export function NoteEditor({
             })
           }}
         >
-          Вставить [[ссылку]]
+          Insert [[link]]
         </button>
       </div>
     </div>

@@ -58,11 +58,11 @@ export const DEFAULT_GRAPH_SETTINGS: GraphSettings = {
 
 export const FOLDER_COLORS: Record<string, string> = {
   "": "#d9d3c5",
-  Сад: "#8fbf6a",
-  Чтение: "#e0a45a",
-  Проекты: "#6eb0d4",
-  Люди: "#e08a98",
-  Методы: "#b79adf",
+  Garden: "#8fbf6a",
+  Reading: "#e0a45a",
+  Projects: "#6eb0d4",
+  People: "#e08a98",
+  Methods: "#b79adf",
 }
 
 const TAG_PALETTE = [
@@ -142,21 +142,21 @@ export function colorForFolder(folder: string) {
 }
 
 export function folderLabel(folder: string) {
-  return folder || "Без папки"
+  return folder || "No folder"
 }
 
 export function validateTitle(title: string) {
   const trimmed = title.trim()
-  if (!trimmed) return "Нужно название"
-  if (trimmed.length > 200) return "Слишком длинное название"
-  if (/[\[\]|#]/.test(trimmed)) return "В названии не нужны символы [ ] | #"
+  if (!trimmed) return "Need a title"
+  if (trimmed.length > 200) return "Title is too long"
+  if (/[\[\]|#]/.test(trimmed)) return "Leave [ ] | # out of the title"
   return null
 }
 
 export function validateFolder(folder: string) {
   const trimmed = folder.trim()
-  if (trimmed.length > 80) return "Слишком длинное имя папки"
-  if (/[\\/]/.test(trimmed)) return "Папка без слэша — один уровень"
+  if (trimmed.length > 80) return "Folder name is too long"
+  if (/[\\/]/.test(trimmed)) return "One folder level, no slash"
   return null
 }
 
@@ -518,7 +518,7 @@ export function buildGraph(notes: Note[], settings: GraphSettings & { focusId?: 
       color: isTag ? "#c7b6ea" : "#8a8678",
       degree: degree.get(id) ?? 0,
       realDegree: 0,
-      excerpt: isTag ? "Тег, собранный в узел" : "Заметки ещё нет — на неё только ссылаются",
+      excerpt: isTag ? "A tag gathered into a node" : "No note yet. Other notes only link here.",
       referrers: referrers.get(id) ?? [],
     })
   }
@@ -531,7 +531,7 @@ export function listFolders(notes: Note[]) {
   for (const note of notes) counts.set(note.folder, (counts.get(note.folder) ?? 0) + 1)
   return [...counts.entries()]
     .map(([folder, count]) => ({ folder, count }))
-    .sort((a, b) => folderLabel(a.folder).localeCompare(folderLabel(b.folder), "ru"))
+    .sort((a, b) => folderLabel(a.folder).localeCompare(folderLabel(b.folder), "en"))
 }
 
 export function listTags(notes: Note[]) {
@@ -544,7 +544,7 @@ export function listTags(notes: Note[]) {
       else counts.set(key, { tag, count: 1 })
     }
   }
-  return [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "ru"))
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "en"))
 }
 
 export function searchNotes(notes: Note[], query: string) {
@@ -606,7 +606,7 @@ export function sanitizeVault(value: unknown): Vault | null {
   }
   const origins: VaultOrigin[] = ["sample", "user", "import", "empty"]
   const origin = origins.includes(raw.origin as VaultOrigin) ? (raw.origin as VaultOrigin) : "user"
-  const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 80) : "Мои заметки"
+  const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 80) : "My notes"
   return { version: 1, name, origin, notes }
 }
 
@@ -670,13 +670,13 @@ export function saveGraphSettings(settings: GraphSettings) {
 
 export function relativeTime(timestamp: number, now = Date.now()) {
   const minutes = Math.round((now - timestamp) / 60000)
-  if (minutes < 1) return "только что"
-  if (minutes < 60) return `${minutes} мин назад`
+  if (minutes < 1) return "just now"
+  if (minutes < 60) return `${minutes} min ago`
   const hours = Math.round(minutes / 60)
-  if (hours < 24) return `${hours} ч назад`
+  if (hours < 24) return `${hours} hr ago`
   const days = Math.round(hours / 24)
-  if (days < 30) return `${days} дн назад`
-  return new Date(timestamp).toLocaleDateString("ru-RU")
+  if (days < 30) return days === 1 ? "1 day ago" : `${days} days ago`
+  return new Date(timestamp).toLocaleDateString("en-US")
 }
 
 export function escapeMarkdown(value: string) {
@@ -701,7 +701,7 @@ export function toMarkdownSource(content: string, titles: Set<string>) {
       return mapOutsideInline(withTags, (part) =>
         part.replace(/\[\[([^\[\]|#]+?)(?:#[^\[\]|]+)?(?:\|([^\[\]]+))?\]\]/g, (_, title: string, alias?: string) => {
           const clean = title.trim()
-          const label = escapeMarkdown((alias?.trim() || clean) || "заметка")
+          const label = escapeMarkdown((alias?.trim() || clean) || "note")
           const missing = titles.has(clean.toLowerCase()) ? "" : "?missing=1"
           return `[${label}](wiki:${encodeURIComponent(clean)}${missing})`
         }),

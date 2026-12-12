@@ -15,14 +15,14 @@ const serif = Literata({
 });
 
 export const metadata: Metadata = {
-  title: "Нить — заметки и граф связей",
+  title: "Strand: notes and a link graph",
   description:
-    "Бесплатное локальное хранилище заметок с интерактивным графом. Ссылки [[так]] становятся рёбрами. Данные остаются в браузере.",
+    "A free local vault for notes, with an interactive graph. Links written [[like this]] become edges. Data stays in the browser.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${sans.variable} ${serif.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} dark h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

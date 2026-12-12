@@ -13,29 +13,29 @@ import {
 
 test("parse ignores fences, inline code and headings", () => {
   const parsed = parseNote(
-    ["Видно [[Почва]] и #сад", "```", "[[Скрыто]] #нет", "```", "код `[[Тоже]]` и `#скрытый`", "# Заголовок", "#тег"].join("\n"),
+    ["See [[Soil]] and #garden", "```", "[[Hidden]] #no", "```", "code `[[Also]]` and `#hidden`", "# Heading", "#tag"].join("\n"),
   )
   assert.deepEqual(
     parsed.links.map((link) => link.title),
-    ["Почва"],
+    ["Soil"],
   )
-  assert.deepEqual(parsed.tags, ["сад", "тег"])
+  assert.deepEqual(parsed.tags, ["garden", "tag"])
 })
 
 test("rewrite keeps aliases and skips code", () => {
-  const source = ["```", "[[Почва]]", "```", "См. [[Почва#Слои|слои]] и [[почва]]."].join("\n")
-  const next = rewriteWikilinks(source, "почва", "Земля")
-  assert.match(next, /```\n\[\[Почва\]\]\n```/)
-  assert.match(next, /\[\[Земля#Слои\|слои\]\]/)
-  assert.match(next, /\[\[Земля\]\]\./)
+  const source = ["```", "[[Soil]]", "```", "See [[Soil#Layers|layers]] and [[soil]]."].join("\n")
+  const next = rewriteWikilinks(source, "soil", "Earth")
+  assert.match(next, /```\n\[\[Soil\]\]\n```/)
+  assert.match(next, /\[\[Earth#Layers\|layers\]\]/)
+  assert.match(next, /\[\[Earth\]\]\./)
 })
 
 test("linkify skips existing wikilinks and word parts", () => {
-  const first = linkifyFirstMention("Почва, потом ещё.", "Почва")
-  assert.equal(first.content, "[[Почва]], потом ещё.")
-  const second = linkifyFirstMention("Уже [[Почва]] и потом Почва.", "Почва")
-  assert.equal(second.content, "Уже [[Почва]] и потом [[Почва]].")
-  const inside = linkifyFirstMention("Это неПочва и Почвам.", "Почва")
+  const first = linkifyFirstMention("Soil, then more.", "Soil")
+  assert.equal(first.content, "[[Soil]], then more.")
+  const second = linkifyFirstMention("Already [[Soil]] and then Soil.", "Soil")
+  assert.equal(second.content, "Already [[Soil]] and then [[Soil]].")
+  const inside = linkifyFirstMention("This is notSoil and Soils.", "Soil")
   assert.equal(inside.changed, false)
 })
 
@@ -49,50 +49,50 @@ test("sample vault graph has the intended holes and clusters", () => {
     graph.nodes
       .filter((node) => node.kind === "ghost")
       .map((node) => node.title)
-      .sort((a, b) => a.localeCompare(b, "ru")),
-    ["Глубокая работа", "Дождевые черви", "Микориза"],
+      .sort((a, b) => a.localeCompare(b, "en")),
+    ["Deep work", "Earthworms", "Mycorrhiza"],
   )
   assert.deepEqual(
     graph.nodes
       .filter((node) => node.kind === "note" && node.realDegree === 0)
       .map((node) => node.title)
-      .sort((a, b) => a.localeCompare(b, "ru")),
-    ["Запах дождя", "Список на субботу"],
+      .sort((a, b) => a.localeCompare(b, "en")),
+    ["Saturday list", "Smell of rain"],
   )
   assert.ok(graph.links.length > 40)
 
-  const masha = vault.notes.find((note) => note.title === "Маша")
+  const masha = vault.notes.find((note) => note.title === "Masha")
   assert.ok(masha)
   const local = buildGraph(vault.notes, { ...DEFAULT_GRAPH_SETTINGS, mode: "local", depth: 1, focusId: masha.id })
   assert.deepEqual(
     local.nodes
       .filter((node) => node.kind === "note")
       .map((node) => node.title)
-      .sort((a, b) => a.localeCompare(b, "ru")),
-    ["Грядка у южной стены", "Карта мастерской", "Компост", "Курс для соседей", "Маша", "Сад без суеты", "Соседская библиотека"],
+      .sort((a, b) => a.localeCompare(b, "en")),
+    ["Compost", "Masha", "Neighborhood library", "Neighbors' course", "South wall bed", "The unfussy garden", "Workshop map"],
   )
   const wider = buildGraph(vault.notes, { ...DEFAULT_GRAPH_SETTINGS, mode: "local", depth: 2, focusId: masha.id })
-  assert.ok(wider.nodes.some((node) => node.title === "Почва"))
+  assert.ok(wider.nodes.some((node) => node.title === "Soil"))
 
   const info = describeLinks(vault.notes, masha)
-  assert.ok(info.outgoing.some((link) => link.title === "Компост"))
-  assert.ok(info.incoming.some((link) => link.title === "Компост"))
+  assert.ok(info.outgoing.some((link) => link.title === "Compost"))
+  assert.ok(info.incoming.some((link) => link.title === "Compost"))
 })
 
 test("sanitize drops duplicate titles and rejects garbage", () => {
   assert.equal(sanitizeVault({ version: 2, notes: [] }), null)
   const clean = sanitizeVault({
     version: 1,
-    name: "Тест",
+    name: "Test",
     origin: "import",
     notes: [
-      { id: "a", title: "Одна", content: "текст", folder: "Сад", createdAt: 1, updatedAt: 2 },
-      { id: "b", title: " одна ", content: "дубль", folder: "Сад", createdAt: 1, updatedAt: 2 },
-      { id: "c", title: "Две", content: "[[Одна]]", folder: "Папка/лишняя", createdAt: 1, updatedAt: 2 },
+      { id: "a", title: "One", content: "text", folder: "Garden", createdAt: 1, updatedAt: 2 },
+      { id: "b", title: " one ", content: "duplicate", folder: "Garden", createdAt: 1, updatedAt: 2 },
+      { id: "c", title: "Two", content: "[[One]]", folder: "Folder/extra", createdAt: 1, updatedAt: 2 },
     ],
   })
   assert.ok(clean)
   assert.equal(clean.notes.length, 2)
   assert.equal(clean.notes[1]?.folder, "")
-  assert.equal(clean.name, "Тест")
+  assert.equal(clean.name, "Test")
 })

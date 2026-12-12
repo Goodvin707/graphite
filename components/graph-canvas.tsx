@@ -742,7 +742,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       if (node.kind !== "note") continue
       for (const tag of node.tags) counts.set(tag.toLowerCase(), tag)
     }
-    return [...counts.values()].sort((a, b) => a.localeCompare(b, "ru"))
+    return [...counts.values()].sort((a, b) => a.localeCompare(b, "en"))
   }, [data.nodes])
 
   const zoomBy = (factor: number) => {
@@ -793,7 +793,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
     if (!canvas) return
     const link = document.createElement("a")
     link.href = canvas.toDataURL("image/png")
-    link.download = "nit-graph.png"
+    link.download = "strand-graph.png"
     link.click()
   }
 
@@ -849,7 +849,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       tabIndex={0}
       onKeyDown={onKeyDown}
       className="relative h-full min-h-0 w-full overflow-hidden bg-[#10130e] outline-none"
-      aria-label="Граф связей заметок"
+      aria-label="Note link graph"
     >
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none" />
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3">
@@ -857,7 +857,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
           <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-1.5">
             <div className="flex rounded-lg bg-[#1b1f18]/90 p-0.5 ring-1 ring-white/10 backdrop-blur">
               <Button size="sm" variant={settings.mode === "global" ? "default" : "ghost"} onClick={() => patch({ mode: "global" })}>
-                Весь граф
+                Whole graph
               </Button>
               <Button
                 size="sm"
@@ -865,12 +865,12 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                 onClick={() => patch({ mode: "local" })}
                 disabled={!focus}
               >
-                Вокруг заметки
+                Around this note
               </Button>
             </div>
             {settings.mode === "local" && (
               <div className="flex items-center gap-1 rounded-lg bg-[#1b1f18]/90 px-1.5 py-1 ring-1 ring-white/10 backdrop-blur">
-                <span className="px-1 text-xs text-muted-foreground">Глубина</span>
+                <span className="px-1 text-xs text-muted-foreground">Depth</span>
                 {[1, 2, 3].map((depth) => (
                   <Button key={depth} size="icon-sm" variant={settings.depth === depth ? "secondary" : "ghost"} onClick={() => patch({ depth })}>
                     {depth}
@@ -885,42 +885,42 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
             )}
           </div>
           <div className="pointer-events-auto flex items-center gap-1">
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1.15)} aria-label="Приблизить">
+            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1.15)} aria-label="Zoom in">
               <Plus />
             </Button>
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1 / 1.15)} aria-label="Отдалить">
+            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1 / 1.15)} aria-label="Zoom out">
               <Shrink />
             </Button>
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={fitNow} aria-label="Вписать граф">
+            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={fitNow} aria-label="Fit graph">
               <LocateFixed />
             </Button>
             <Popover>
               <PopoverTrigger
-                render={<Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" aria-label="Настройки графа" />}
+                render={<Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" aria-label="Graph settings" />}
               >
                 <Settings2 />
               </PopoverTrigger>
               <PopoverContent align="end" className="w-80 gap-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span>Сироты</span>
+                  <span>Orphans</span>
                   <Switch checked={settings.showOrphans} onCheckedChange={(checked) => patch({ showOrphans: checked })} />
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span>Призраки</span>
+                  <span>Ghosts</span>
                   <Switch checked={settings.showGhosts} onCheckedChange={(checked) => patch({ showGhosts: checked })} />
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span>Теги как узлы</span>
+                  <span>Tags as nodes</span>
                   <Switch checked={settings.showTagNodes} onCheckedChange={(checked) => patch({ showTagNodes: checked })} />
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-xs text-muted-foreground">Подписи</div>
+                  <div className="text-xs text-muted-foreground">Labels</div>
                   <div className="flex gap-1">
                     {(
                       [
-                        ["auto", "Сами"],
-                        ["always", "Все"],
-                        ["never", "Нет"],
+                        ["auto", "Auto"],
+                        ["always", "All"],
+                        ["never", "None"],
                       ] as const
                     ).map(([value, label]) => (
                       <Button key={value} size="sm" variant={settings.labels === value ? "secondary" : "ghost"} onClick={() => patch({ labels: value })}>
@@ -930,18 +930,18 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-xs text-muted-foreground">Цвет</div>
+                  <div className="text-xs text-muted-foreground">Color</div>
                   <div className="flex gap-1">
                     <Button size="sm" variant={settings.colorBy === "folder" ? "secondary" : "ghost"} onClick={() => patch({ colorBy: "folder" })}>
-                      Папки
+                      Folders
                     </Button>
                     <Button size="sm" variant={settings.colorBy === "tag" ? "secondary" : "ghost"} onClick={() => patch({ colorBy: "tag" })}>
-                      Теги
+                      Tags
                     </Button>
                   </div>
                 </div>
                 <label className="space-y-1.5">
-                  <span className="text-xs text-muted-foreground">Отталкивание</span>
+                  <span className="text-xs text-muted-foreground">Repulsion</span>
                   <Slider
                     min={40}
                     max={520}
@@ -954,7 +954,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                   />
                 </label>
                 <label className="space-y-1.5">
-                  <span className="text-xs text-muted-foreground">Длина связей</span>
+                  <span className="text-xs text-muted-foreground">Link length</span>
                   <Slider
                     min={36}
                     max={180}
@@ -967,7 +967,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                   />
                 </label>
                 <div className="space-y-1.5">
-                  <div className="text-xs text-muted-foreground">Папки</div>
+                  <div className="text-xs text-muted-foreground">Folders</div>
                   <div className="flex flex-wrap gap-1">
                     {folders.map((folder) => {
                       const active = settings.folders.includes(folder)
@@ -987,7 +987,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                 </div>
                 {tagList.length > 0 && (
                   <div className="max-h-28 space-y-1.5 overflow-auto">
-                    <div className="text-xs text-muted-foreground">Теги</div>
+                    <div className="text-xs text-muted-foreground">Tags</div>
                     <div className="flex flex-wrap gap-1">
                       {tagList.map((tag) => {
                         const active = settings.tags.some((item) => item.toLowerCase() === tag.toLowerCase())
@@ -1008,14 +1008,14 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                 <div className="flex flex-wrap gap-1">
                   <Button size="sm" variant="outline" onClick={relayout}>
                     <RotateCcw />
-                    Собрать заново
+                    Lay out again
                   </Button>
                   <Button size="sm" variant="outline" onClick={releasePins}>
-                    Отпустить узлы
+                    Release nodes
                   </Button>
                   <Button size="sm" variant="outline" onClick={exportPng}>
                     <Download />
-                    Картинка
+                    Image
                   </Button>
                 </div>
               </PopoverContent>
@@ -1025,17 +1025,17 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
 
         <div className="flex items-end justify-between gap-2">
           <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg bg-[#1b1f18]/85 px-2.5 py-1.5 text-xs text-[#d9d3c5] ring-1 ring-white/10 backdrop-blur">
-            <span>{noteCount} заметок</span>
+            <span>{noteCount} {noteCount === 1 ? "note" : "notes"}</span>
             <span className="text-white/25">·</span>
-            <span>{data.links.length} связей</span>
+            <span>{data.links.length} {data.links.length === 1 ? "link" : "links"}</span>
             <span className="text-white/25">·</span>
-            <span>{orphanCount} сирот</span>
+            <span>{orphanCount} {orphanCount === 1 ? "orphan" : "orphans"}</span>
             <span className="text-white/25">·</span>
-            <span>{ghostCount} призраков</span>
+            <span>{ghostCount} {ghostCount === 1 ? "ghost" : "ghosts"}</span>
           </div>
           {(settings.folders.length > 0 || settings.tags.length > 0) && (
             <button type="button" className="pointer-events-auto rounded-lg bg-[#1b1f18]/90 px-2 py-1 text-xs ring-1 ring-white/10" onClick={() => patch({ folders: [], tags: [] })}>
-              Сбросить фильтр
+              Clear filter
             </button>
           )}
         </div>
@@ -1047,14 +1047,14 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
             <div>
               <div className="font-serif text-base leading-tight text-[#f6f1e6]">{selected.title}</div>
               <div className="mt-1 text-xs text-muted-foreground">
-                {selected.kind === "note" && (folderLabel(selected.folder) || "Заметка")}
-                {selected.kind === "ghost" && "Несозданная заметка"}
-                {selected.kind === "tag" && "Тег"}
+                {selected.kind === "note" && (folderLabel(selected.folder) || "Note")}
+                {selected.kind === "ghost" && "Note not written yet"}
+                {selected.kind === "tag" && "Tag"}
                 {" · "}
-                {selected.degree} связей
+                {selected.degree} {selected.degree === 1 ? "link" : "links"}
               </div>
             </div>
-            <button type="button" className="text-muted-foreground" onClick={() => setSelectedId(null)} aria-label="Закрыть карточку">
+            <button type="button" className="text-muted-foreground" onClick={() => setSelectedId(null)} aria-label="Close card">
               ×
             </button>
           </div>
@@ -1069,28 +1069,28 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
             </div>
           )}
           {selected.referrers.length > 0 && (
-            <p className="mt-2 text-xs text-muted-foreground">Ссылаются: {selected.referrers.slice(0, 4).join(", ")}</p>
+            <p className="mt-2 text-xs text-muted-foreground">Linked from: {selected.referrers.slice(0, 4).join(", ")}</p>
           )}
           <div className="mt-3 flex flex-wrap gap-1.5">
             {selected.kind === "note" && selected.noteId && (
               <>
                 <Button size="sm" onClick={() => onOpenNote(selected.noteId!)}>
-                  Открыть
+                  Open
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => onFocusNote(selected.noteId!)}>
                   <Crosshair />
-                  Вокруг
+                  Around
                 </Button>
               </>
             )}
             {selected.kind === "ghost" && (
               <Button size="sm" onClick={() => onCreateNote(selected.title)}>
-                Создать заметку
+                Create note
               </Button>
             )}
             {selected.kind === "tag" && (
               <Button size="sm" variant="outline" onClick={() => patch({ tags: [selected.title.replace(/^#/, "")], mode: "global" })}>
-                Фильтр по тегу
+                Filter by tag
               </Button>
             )}
           </div>
@@ -1100,14 +1100,14 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       {data.nodes.length === 0 && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6">
           <div className="pointer-events-auto max-w-sm rounded-xl bg-[#1c2118]/95 p-4 text-center ring-1 ring-white/10">
-            <div className="font-serif text-lg">Граф пуст</div>
+            <div className="font-serif text-lg">The graph is empty</div>
             <p className="mt-1 text-sm text-muted-foreground">
               {settings.mode === "local" && !focus
-                ? "Откройте заметку, чтобы увидеть её окрестность."
-                : "Фильтр спрятал все узлы или в хранилище ещё нет заметок."}
+                ? "Open a note to see its neighborhood."
+                : "The filter hid every node, or the vault has no notes yet."}
             </p>
             <Button className="mt-3" size="sm" variant="outline" onClick={() => patch({ mode: "global", folders: [], tags: [], showOrphans: true })}>
-              Показать всё
+              Show everything
             </Button>
           </div>
         </div>
@@ -1115,13 +1115,13 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
 
       {hint && data.nodes.length > 0 && (
         <div className="pointer-events-auto absolute top-16 left-1/2 z-20 w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-xl bg-[#1c2118]/95 px-3 py-2 text-center text-xs text-[#ddd6c6] ring-1 ring-white/10">
-          Тяните узлы, крутите колесо, наведитесь, чтобы подсветить соседей. Двойной щелчок открывает заметку.
+          Drag nodes, scroll to zoom, hover to light up neighbors. Double-click opens a note.
           <button
             type="button"
             className="ml-2 underline"
             onClick={dismissHint}
           >
-            Понятно
+            Got it
           </button>
         </div>
       )}
@@ -1130,17 +1130,17 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         <div className="fixed z-40 min-w-44 rounded-lg bg-popover p-1 text-sm shadow-xl ring-1 ring-foreground/10" style={{ left: menu.x, top: menu.y }}>
           {menuNode.kind === "note" && menuNode.noteId && (
             <button type="button" className="block w-full rounded-md px-2 py-1.5 text-left hover:bg-muted" onClick={() => { onOpenNote(menuNode.noteId!); setMenu(null) }}>
-              Открыть
+              Open
             </button>
           )}
           {menuNode.kind === "note" && menuNode.noteId && (
             <button type="button" className="block w-full rounded-md px-2 py-1.5 text-left hover:bg-muted" onClick={() => { onFocusNote(menuNode.noteId!); setMenu(null) }}>
-              Окрестность
+              Neighborhood
             </button>
           )}
           {menuNode.kind === "ghost" && (
             <button type="button" className="block w-full rounded-md px-2 py-1.5 text-left hover:bg-muted" onClick={() => { onCreateNote(menuNode.title); setMenu(null) }}>
-              Создать заметку
+              Create note
             </button>
           )}
           <button
@@ -1157,7 +1157,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
               setMenu(null)
             }}
           >
-            Отпустить узел
+            Release node
           </button>
         </div>
       )}

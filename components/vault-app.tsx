@@ -52,6 +52,7 @@ import {
   type Note,
   type Vault,
 } from "@/lib/model"
+import { SAMPLE_HOME_TITLE } from "@/lib/sample-vault"
 import { Download, Ellipsis, FileText, Menu, Network, Search, Upload, Waypoints } from "lucide-react"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 
@@ -70,7 +71,7 @@ function download(filename: string, text: string, type: string) {
 }
 
 function safeFilename(name: string) {
-  return name.replace(/[^\p{L}\p{N}\-_ ]+/gu, "").trim().slice(0, 80) || "zametka"
+  return name.replace(/[^\p{L}\p{N}\-_ ]+/gu, "").trim().slice(0, 80) || "note"
 }
 
 const EMPTY_NOTES: Note[] = []
@@ -137,7 +138,7 @@ export function VaultApp() {
   const notes = vault?.notes ?? EMPTY_NOTES
   const resolvedId = notes.some((note) => note.id === activeId)
     ? activeId
-    : (notes.find((note) => note.title === "Карта мастерской")?.id ?? notes[0]?.id ?? null)
+    : (notes.find((note) => note.title === SAMPLE_HOME_TITLE)?.id ?? notes[0]?.id ?? null)
   const active = notes.find((note) => note.id === resolvedId) ?? null
   const intro = vault?.origin === "sample" && !introDismissed
   const results = useMemo(() => searchNotes(notes, query), [notes, query])
@@ -174,7 +175,7 @@ export function VaultApp() {
     const existing = vault.notes.find((note) => note.title.toLowerCase() === clean.toLowerCase())
     if (existing) {
       openNote(existing.id)
-      notify("Такая заметка уже есть")
+      notify("A note with that title already exists")
       return existing
     }
     const note: Note = {
@@ -199,7 +200,7 @@ export function VaultApp() {
     }
     const clean = title.trim()
     if (vault.notes.some((note) => note.id !== active.id && note.title.toLowerCase() === clean.toLowerCase())) {
-      notify("Такое название уже есть")
+      notify("That title is already used")
       return false
     }
     updateNotes(
@@ -209,7 +210,7 @@ export function VaultApp() {
           : { ...note, content: rewriteWikilinks(note.content, active.title, clean) },
       ),
     )
-    notify("Ссылки на новое название обновлены")
+    notify("Links now point at the new title")
     return true
   }
 
@@ -237,7 +238,7 @@ export function VaultApp() {
     const rest = vault.notes.filter((note) => note.id !== active.id)
     updateNotes(rest)
     setActiveId(rest[0]?.id ?? null)
-    notify(`«${removed}» удалена`)
+    notify(`"${removed}" deleted`)
   }
 
   const linkify = (noteId: string) => {
@@ -246,16 +247,16 @@ export function VaultApp() {
     if (!source) return
     const result = linkifyFirstMention(source.content, active.title)
     if (!result.changed) {
-      notify("Не нашёл упоминания вне ссылки и кода")
+      notify("No mention outside a link or code")
       return
     }
     updateNotes(vault.notes.map((note) => (note.id === source.id ? { ...note, content: result.content, updatedAt: Date.now() } : note)))
-    notify(`В «${source.title}» появилась ссылка`)
+    notify(`A link appeared in "${source.title}"`)
   }
 
   const replaceVault = (next: Vault, message: string) => {
     commitVault(next)
-    const home = next.notes.find((note) => note.title === "Карта мастерской") ?? next.notes[0]
+    const home = next.notes.find((note) => note.title === SAMPLE_HOME_TITLE) ?? next.notes[0]
     setActiveId(home?.id ?? null)
     setView("graph")
     notify(message)
@@ -295,14 +296,14 @@ export function VaultApp() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
       <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/8 px-2 sm:px-3">
-        <Button size="icon-sm" variant="ghost" className="md:hidden" onClick={() => setNavOpen(true)} aria-label="Список заметок">
+        <Button size="icon-sm" variant="ghost" className="md:hidden" onClick={() => setNavOpen(true)} aria-label="Note list">
           <Menu />
         </Button>
         <button type="button" className="flex items-center gap-2 px-1" onClick={() => setView("graph")}>
           <Mark className="size-7 text-[#f3efe4]" />
           <span className="hidden text-left sm:block">
-            <span className="block font-serif text-base leading-none">Нить</span>
-            <span className="block text-[11px] text-muted-foreground">{vault?.name || "хранилище"}</span>
+            <span className="block font-serif text-base leading-none">Strand</span>
+            <span className="block text-[11px] text-muted-foreground">{vault?.name || "vault"}</span>
           </span>
         </button>
         <div className="relative mx-auto w-full max-w-md">
@@ -310,9 +311,9 @@ export function VaultApp() {
           <Input
             ref={searchRef}
             value={query}
-            placeholder="Поиск по заметкам"
+            placeholder="Search notes"
             className="pl-8"
-            aria-label="Поиск"
+            aria-label="Search"
             aria-expanded={searchOpen}
             onFocus={() => setSearchOpen(true)}
             onChange={(event) => {
@@ -342,7 +343,7 @@ export function VaultApp() {
           />
           {searchOpen && query.trim() && (
             <div className="absolute top-10 z-30 w-full overflow-hidden rounded-lg bg-popover shadow-xl ring-1 ring-foreground/10">
-              {results.length === 0 && <div className="px-3 py-2 text-sm text-muted-foreground">Ничего не нашлось</div>}
+              {results.length === 0 && <div className="px-3 py-2 text-sm text-muted-foreground">Nothing matched</div>}
               {results.map((result, index) => (
                 <button
                   key={result.note.id}
@@ -364,63 +365,63 @@ export function VaultApp() {
           <div className="hidden rounded-lg bg-white/5 p-0.5 sm:flex">
             <Button size="sm" variant={view === "note" ? "secondary" : "ghost"} onClick={() => setView("note")}>
               <FileText />
-              Заметка
+              Note
             </Button>
             <Button size="sm" variant={view === "graph" ? "secondary" : "ghost"} onClick={() => setView("graph")}>
               <Waypoints />
-              Граф
+              Graph
             </Button>
           </div>
           <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex size-8 items-center justify-center rounded-lg hover:bg-muted" aria-label="Меню хранилища">
+            <DropdownMenuTrigger className="inline-flex size-8 items-center justify-center rounded-lg hover:bg-muted" aria-label="Vault menu">
               <Ellipsis className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuItem onClick={() => { setDraftTitle(""); setDraftFolder(""); setCreateOpen(true) }}>Новая заметка</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => { setDraftTitle(""); setDraftFolder(""); setCreateOpen(true) }}>New note</DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
                   if (!active) return
                   download(`${safeFilename(active.title)}.md`, active.content, "text/markdown")
                 }}
               >
-                Скачать эту заметку
+                Download this note
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => vault && download(`${safeFilename(vault.name)}.json`, JSON.stringify(vault, null, 2), "application/json")}>
                 <Download />
-                Экспорт хранилища
+                Export vault
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => fileRef.current?.click()}>
                 <Upload />
-                Импорт JSON
+                Import JSON
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() =>
                   setConfirm({
-                    title: "Вернуть пример?",
-                    body: "Текущие заметки в этом браузере будут заменены хранилищем «Мастерская».",
-                    confirm: "Вернуть",
-                    run: () => replaceVault(freshSample(), "Снова открыт пример"),
+                    title: "Restore the sample?",
+                    body: "The notes in this browser will be replaced by the Workshop vault.",
+                    confirm: "Restore",
+                    run: () => replaceVault(freshSample(), "The sample is open again"),
                   })
                 }
               >
-                Пример «Мастерская»
+                Workshop sample
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() =>
                   setConfirm({
-                    title: "Очистить хранилище?",
-                    body: "Все заметки будут удалены из этого браузера. Экспортируйте JSON, если они нужны.",
-                    confirm: "Очистить",
-                    run: () => replaceVault(freshEmpty(), "Хранилище пустое"),
+                    title: "Clear the vault?",
+                    body: "Every note will be deleted from this browser. Export JSON if you still need them.",
+                    confirm: "Clear",
+                    run: () => replaceVault(freshEmpty(), "The vault is empty"),
                   })
                 }
               >
-                Пустое хранилище
+                Empty vault
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setHelpOpen(true)}>Клавиши и приёмы</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setHelpOpen(true)}>Keys and habits</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -428,13 +429,13 @@ export function VaultApp() {
 
       {intro && (
         <div className="flex items-start justify-between gap-3 border-b border-white/8 bg-[#2a2418] px-4 py-2 text-sm text-[#f3ead8]">
-          <p>Это пример «Мастерская». Заметки живут только в этом браузере. Дважды щёлкните узел, чтобы открыть текст.</p>
+          <p>This is the Workshop sample. Notes stay in this browser. Double-click a node to open the text.</p>
           <button
             type="button"
             className="shrink-0 underline"
             onClick={dismissIntro}
           >
-            Скрыть
+            Hide
           </button>
         </div>
       )}
@@ -443,7 +444,7 @@ export function VaultApp() {
         <aside className="hidden w-72 shrink-0 border-r border-white/8 md:block">{sidebar}</aside>
         <main className="min-w-0 flex-1">
           {!vault ? (
-            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Открываю хранилище…</div>
+            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Opening the vault…</div>
           ) : view === "graph" ? (
             <GraphCanvas
               notes={vault.notes}
@@ -470,9 +471,9 @@ export function VaultApp() {
               onFolder={changeFolder}
               onDelete={() =>
                 setConfirm({
-                  title: `Удалить «${active.title}»?`,
-                  body: "Ссылки на неё останутся в других заметках и станут призраками на графе.",
-                  confirm: "Удалить",
+                  title: `Delete "${active.title}"?`,
+                  body: "Links to it stay in other notes and become ghosts on the graph.",
+                  confirm: "Delete",
                   run: removeNote,
                 })
               }
@@ -493,12 +494,12 @@ export function VaultApp() {
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
               <Network className="size-8 text-[#e0a45a]" />
-              <div className="font-serif text-2xl">Пока нет открытой заметки</div>
-              <p className="max-w-sm text-sm text-muted-foreground">Создайте первую или верните пример, чтобы увидеть, как ссылки собираются в граф.</p>
+              <div className="font-serif text-2xl">No note is open</div>
+              <p className="max-w-sm text-sm text-muted-foreground">Create the first one, or bring back the sample, to see how links gather into a graph.</p>
               <div className="flex gap-2">
-                <Button onClick={() => setCreateOpen(true)}>Новая заметка</Button>
-                <Button variant="outline" onClick={() => replaceVault(freshSample(), "Открыт пример")}>
-                  Открыть пример
+                <Button onClick={() => setCreateOpen(true)}>New note</Button>
+                <Button variant="outline" onClick={() => replaceVault(freshSample(), "Sample opened")}>
+                  Open the sample
                 </Button>
               </div>
             </div>
@@ -508,16 +509,16 @@ export function VaultApp() {
       </div>
 
       <nav className="grid h-14 shrink-0 grid-cols-4 border-t border-white/8 sm:hidden">
-        <button type="button" className="text-xs" onClick={() => setNavOpen(true)}>Список</button>
-        <button type="button" className={view === "note" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("note")}>Заметка</button>
-        <button type="button" className={view === "graph" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("graph")}>Граф</button>
-        <button type="button" className="text-xs" onClick={() => setLinksOpen(true)}>Связи</button>
+        <button type="button" className="text-xs" onClick={() => setNavOpen(true)}>List</button>
+        <button type="button" className={view === "note" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("note")}>Note</button>
+        <button type="button" className={view === "graph" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("graph")}>Graph</button>
+        <button type="button" className="text-xs" onClick={() => setLinksOpen(true)}>Links</button>
       </nav>
 
       <Sheet open={navOpen} onOpenChange={setNavOpen}>
         <SheetContent side="left" className="w-80 p-0">
           <SheetHeader className="sr-only">
-            <SheetTitle>Заметки</SheetTitle>
+            <SheetTitle>Notes</SheetTitle>
           </SheetHeader>
           {sidebar}
         </SheetContent>
@@ -525,7 +526,7 @@ export function VaultApp() {
       <Sheet open={linksOpen} onOpenChange={setLinksOpen}>
         <SheetContent side="right" className="w-full p-0 sm:max-w-sm">
           <SheetHeader className="sr-only">
-            <SheetTitle>Связи</SheetTitle>
+            <SheetTitle>Links</SheetTitle>
           </SheetHeader>
           {links}
         </SheetContent>
@@ -534,8 +535,8 @@ export function VaultApp() {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Новая заметка</DialogTitle>
-            <DialogDescription>Название станет целью для [[ссылок]].</DialogDescription>
+            <DialogTitle>New note</DialogTitle>
+            <DialogDescription>The title becomes the target of [[links]].</DialogDescription>
           </DialogHeader>
           <form
             className="grid gap-2"
@@ -545,10 +546,10 @@ export function VaultApp() {
               if (created) setCreateOpen(false)
             }}
           >
-            <Input autoFocus value={draftTitle} onChange={(event) => setDraftTitle(event.target.value)} placeholder="Например, Микориза" aria-label="Название" />
-            <Input value={draftFolder} onChange={(event) => setDraftFolder(event.target.value)} placeholder="Папка, можно новую" aria-label="Папка" list="nit-folders" />
+            <Input autoFocus value={draftTitle} onChange={(event) => setDraftTitle(event.target.value)} placeholder="For example, Mycorrhiza" aria-label="Title" />
+            <Input value={draftFolder} onChange={(event) => setDraftFolder(event.target.value)} placeholder="Folder, a new one is fine" aria-label="Folder" list="nit-folders" />
             <DialogFooter>
-              <Button type="submit">Создать</Button>
+              <Button type="submit">Create</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -557,16 +558,16 @@ export function VaultApp() {
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Как устроена Нить</DialogTitle>
-            <DialogDescription>Локальные заметки. Граф строится из [[ссылок]].</DialogDescription>
+            <DialogTitle>How Strand works</DialogTitle>
+            <DialogDescription>Local notes. The graph is built from [[links]].</DialogDescription>
           </DialogHeader>
           <ul className="space-y-1.5 text-sm">
-            <li>Ctrl или ⌘ K — поиск, N — новая заметка, Shift G — граф или текст.</li>
-            <li>Двойной щелчок по узлу открывает заметку. Колесо приближает.</li>
-            <li>Пустой кружок — призрак: ссылка есть, заметки ещё нет.</li>
-            <li>Сирота ни с кем не связана. На графе её можно скрыть.</li>
-            <li>Перетащенный узел остаётся на месте, пока его не отпустят.</li>
-            <li>Данные лежат в этом браузере. Для переноса есть экспорт JSON.</li>
+            <li>Ctrl or ⌘ K searches, N makes a note, Shift G switches the graph and the text.</li>
+            <li>Double-click a node to open the note. The wheel zooms.</li>
+            <li>An empty circle is a ghost: the link exists, the note does not.</li>
+            <li>An orphan connects to nobody. You can hide it on the graph.</li>
+            <li>A dragged node stays put until you release it.</li>
+            <li>Data stays in this browser. Export JSON to move it.</li>
           </ul>
         </DialogContent>
       </Dialog>
@@ -578,7 +579,7 @@ export function VaultApp() {
             <DialogDescription>{confirm?.body}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirm(null)}>Отмена</Button>
+            <Button variant="outline" onClick={() => setConfirm(null)}>Cancel</Button>
             <Button
               variant="destructive"
               onClick={() => {
@@ -595,20 +596,20 @@ export function VaultApp() {
       <Dialog open={!!pendingImport} onOpenChange={(open) => !open && setPendingImport(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Заменить хранилище?</DialogTitle>
+            <DialogTitle>Replace the vault?</DialogTitle>
             <DialogDescription>
-              В файле {pendingImport?.notes.length ?? 0} заметок. То, что сейчас открыто в этом браузере, будет заменено.
+              The file has {pendingImport?.notes.length ?? 0} {pendingImport?.notes.length === 1 ? "note" : "notes"}. What is open in this browser will be replaced.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setPendingImport(null)}>Отмена</Button>
+            <Button variant="outline" onClick={() => setPendingImport(null)}>Cancel</Button>
             <Button
               onClick={() => {
-                if (pendingImport) replaceVault({ ...pendingImport, origin: "import" }, `Импортировано заметок: ${pendingImport.notes.length}`)
+                if (pendingImport) replaceVault({ ...pendingImport, origin: "import" }, `Imported ${pendingImport.notes.length} ${pendingImport.notes.length === 1 ? "note" : "notes"}`)
                 setPendingImport(null)
               }}
             >
-              Заменить
+              Replace
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -624,7 +625,7 @@ export function VaultApp() {
           event.target.value = ""
           if (!file) return
           if (file.size > 8_000_000) {
-            notify("Файл слишком большой")
+            notify("The file is too large")
             return
           }
           const reader = new FileReader()
@@ -632,12 +633,12 @@ export function VaultApp() {
             try {
               const parsed = sanitizeVault(JSON.parse(String(reader.result)))
               if (!parsed) {
-                notify("Не похоже на хранилище Нити")
+                notify("This does not look like a Strand vault")
                 return
               }
               setPendingImport(parsed)
             } catch {
-              notify("Файл не читается")
+              notify("The file cannot be read")
             }
           }
           reader.readAsText(file)

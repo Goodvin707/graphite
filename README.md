@@ -2,6 +2,10 @@
 
 A free local vault for notes, with a graph of the links between them. It runs in the browser on its own: no account, no subscription, and the text is not sent to a server.
 
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/5730c9ff-6c19-4a88-ba20-21c59ef97fe9" />
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/4424f5d8-e824-4b34-9183-d841de20b34a" />
+
 A note is Markdown. The phrase `[[Another note]]` becomes an edge on the graph. A `#tag` gathers a topic. If a link points at nothing, the graph shows a ghost: a circle for a note that does not exist yet.
 
 ## How to use it

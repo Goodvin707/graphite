@@ -85,7 +85,7 @@ export function NoteEditor({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-col gap-2 border-b border-white/8 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-start">
+      <div className="flex flex-col gap-2 border-b border-border px-4 py-3 sm:flex-row sm:flex-wrap sm:items-start">
         <div className="min-w-0 w-full flex-1">
           <input
             id={`title-${note.id}`}
@@ -186,7 +186,7 @@ export function NoteEditor({
           </div>
         )}
         {mode !== "edit" && (
-          <div className={`min-h-0 overflow-auto px-5 py-4 ${mode === "split" ? "border-t border-white/8 md:border-t-0 md:border-l" : ""}`}>
+          <div className={`min-h-0 overflow-auto px-5 py-4 ${mode === "split" ? "border-t border-border md:border-t-0 md:border-l" : ""}`}>
             {note.content.trim() ? (
               <MarkdownView content={note.content} notes={notes} onOpenWiki={onOpenWiki} onOpenTag={onOpenTag} />
             ) : (
@@ -195,7 +195,7 @@ export function NoteEditor({
           </div>
         )}
       </div>
-      <div className="flex items-center justify-between gap-2 border-t border-white/8 px-4 py-1.5 text-[11px] text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 border-t border-border px-4 py-1.5 text-[11px] text-muted-foreground">
         <span>A [[link]] connects notes · a #tag gathers a topic</span>
         <button
           type="button"

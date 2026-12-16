@@ -28,7 +28,7 @@ export function LinkPanel({ note, notes, onOpen, onCreate, onLinkify, onTag }: L
       <Section title="Outgoing" count={info.outgoing.length}>
         {info.outgoing.length === 0 && <Empty>No [[links]] in the text.</Empty>}
         {info.outgoing.map((link) => (
-          <div key={link.title} className="rounded-lg px-2 py-1.5 hover:bg-white/5">
+          <div key={link.title} className="rounded-lg px-2 py-1.5 hover:bg-sidebar-accent">
             <button
               type="button"
               className="block w-full text-left"
@@ -44,7 +44,7 @@ export function LinkPanel({ note, notes, onOpen, onCreate, onLinkify, onTag }: L
       <Section title="Incoming" count={info.incoming.length}>
         {info.incoming.length === 0 && <Empty>Nothing links here yet.</Empty>}
         {info.incoming.map((link) => (
-          <button key={link.noteId} type="button" className="block w-full rounded-lg px-2 py-1.5 text-left hover:bg-white/5" onClick={() => onOpen(link.noteId)}>
+          <button key={link.noteId} type="button" className="block w-full rounded-lg px-2 py-1.5 text-left hover:bg-sidebar-accent" onClick={() => onOpen(link.noteId)}>
             <span className="block text-sm">{link.title}</span>
             {link.excerpt && <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{link.excerpt}</span>}
           </button>
@@ -53,7 +53,7 @@ export function LinkPanel({ note, notes, onOpen, onCreate, onLinkify, onTag }: L
       <Section title="Mentions without a link" count={info.mentions.length}>
         {info.mentions.length === 0 && <Empty>The bare name of this note does not show up in other notes.</Empty>}
         {info.mentions.map((link) => (
-          <div key={link.noteId} className="rounded-lg px-2 py-1.5 hover:bg-white/5">
+          <div key={link.noteId} className="rounded-lg px-2 py-1.5 hover:bg-sidebar-accent">
             <button type="button" className="block w-full text-left" onClick={() => onOpen(link.noteId)}>
               <span className="block text-sm">{link.title}</span>
               {link.excerpt && <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{link.excerpt}</span>}
@@ -68,7 +68,7 @@ export function LinkPanel({ note, notes, onOpen, onCreate, onLinkify, onTag }: L
         {info.tags.length === 0 && <Empty>No tags. Add a #topic in the text.</Empty>}
         <div className="flex flex-wrap gap-1 px-2">
           {info.tags.map((tag) => (
-            <button key={tag} type="button" className="rounded-full bg-white/8 px-2 py-0.5 text-xs ring-1 ring-white/10" onClick={() => onTag(tag)}>
+            <button key={tag} type="button" className="rounded-md px-1.5 py-0.5 text-xs text-primary hover:bg-muted" onClick={() => onTag(tag)}>
               #{tag}
             </button>
           ))}
@@ -80,7 +80,7 @@ export function LinkPanel({ note, notes, onOpen, onCreate, onLinkify, onTag }: L
 
 function Section({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   return (
-    <section className="border-t border-white/8 px-2 py-3">
+    <section className="border-t border-border px-2 py-3">
       <div className="mb-1 flex items-baseline justify-between px-2">
         <h2 className="text-xs tracking-wide text-muted-foreground uppercase">{title}</h2>
         <span className="text-xs text-muted-foreground">{count}</span>

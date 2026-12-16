@@ -57,23 +57,23 @@ export const DEFAULT_GRAPH_SETTINGS: GraphSettings = {
 }
 
 export const FOLDER_COLORS: Record<string, string> = {
-  "": "#d9d3c5",
-  Garden: "#8fbf6a",
-  Reading: "#e0a45a",
-  Projects: "#6eb0d4",
-  People: "#e08a98",
-  Methods: "#b79adf",
+  "": "#999999",
+  Garden: "#44cf6e",
+  Reading: "#e9973f",
+  Projects: "#027aff",
+  People: "#fa99cd",
+  Methods: "#a882ff",
 }
 
 const TAG_PALETTE = [
-  "#e0a45a",
-  "#8fbf6a",
-  "#6eb0d4",
-  "#e08a98",
-  "#b79adf",
-  "#7dccb8",
-  "#d2c46a",
-  "#d48a5a",
+  "#a882ff",
+  "#44cf6e",
+  "#53dfdd",
+  "#027aff",
+  "#e9973f",
+  "#fa99cd",
+  "#e0de71",
+  "#fb464c",
 ]
 
 export type GraphNodeData = {
@@ -515,7 +515,7 @@ export function buildGraph(notes: Note[], settings: GraphSettings & { focusId?: 
       title,
       folder: "",
       tags: isTag ? [ghostNames.get(id) ?? ""] : [],
-      color: isTag ? "#c7b6ea" : "#8a8678",
+      color: isTag ? "#a882ff" : "#666666",
       degree: degree.get(id) ?? 0,
       realDegree: 0,
       excerpt: isTag ? "A tag gathered into a node" : "No note yet. Other notes only link here.",

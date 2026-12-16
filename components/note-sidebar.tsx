@@ -61,7 +61,7 @@ export function NoteSidebar({ notes, activeId, query, degrees, onOpen, onCreate 
             <section key={group.folder || "none"} className="mb-2">
               <button
                 type="button"
-                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground hover:bg-white/5"
+                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground hover:bg-sidebar-accent"
                 onClick={() =>
                   setCollapsed((current) =>
                     current.includes(group.folder) ? current.filter((item) => item !== group.folder) : [...current, group.folder],
@@ -80,7 +80,7 @@ export function NoteSidebar({ notes, activeId, query, degrees, onOpen, onCreate 
                       key={note.id}
                       type="button"
                       onClick={() => onOpen(note.id)}
-                      className={`mb-0.5 flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left ${active ? "bg-white/10" : "hover:bg-white/5"}`}
+                      className={`mb-0.5 flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "hover:bg-sidebar-accent/70"}`}
                     >
                       <span className="mt-1 size-1.5 shrink-0 rounded-full" style={{ background: colorForFolder(note.folder) }} />
                       <span className="min-w-0 flex-1">

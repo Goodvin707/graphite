@@ -295,12 +295,12 @@ export function VaultApp() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/8 px-2 sm:px-3">
+      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-sidebar px-2 sm:px-3">
         <Button size="icon-sm" variant="ghost" className="md:hidden" onClick={() => setNavOpen(true)} aria-label="Note list">
           <Menu />
         </Button>
         <button type="button" className="flex items-center gap-2 px-1" onClick={() => setView("graph")}>
-          <Mark className="size-7 text-[#f3efe4]" />
+          <Mark className="size-7 text-foreground" />
           <span className="hidden text-left sm:block">
             <span className="block font-serif text-base leading-none">Strand</span>
             <span className="block text-[11px] text-muted-foreground">{vault?.name || "vault"}</span>
@@ -362,7 +362,7 @@ export function VaultApp() {
           )}
         </div>
         <div className="flex items-center gap-1">
-          <div className="hidden rounded-lg bg-white/5 p-0.5 sm:flex">
+          <div className="hidden rounded-lg bg-muted p-0.5 sm:flex">
             <Button size="sm" variant={view === "note" ? "secondary" : "ghost"} onClick={() => setView("note")}>
               <FileText />
               Note
@@ -428,7 +428,7 @@ export function VaultApp() {
       </header>
 
       {intro && (
-        <div className="flex items-start justify-between gap-3 border-b border-white/8 bg-[#2a2418] px-4 py-2 text-sm text-[#f3ead8]">
+        <div className="flex items-start justify-between gap-3 border-b border-border bg-[color-mix(in_srgb,var(--primary)_16%,var(--sidebar))] px-4 py-2 text-sm text-foreground">
           <p>This is the Workshop sample. Notes stay in this browser. Double-click a node to open the text.</p>
           <button
             type="button"
@@ -441,7 +441,7 @@ export function VaultApp() {
       )}
 
       <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-72 shrink-0 border-r border-white/8 md:block">{sidebar}</aside>
+        <aside className="hidden w-72 shrink-0 border-r border-border bg-sidebar md:block">{sidebar}</aside>
         <main className="min-w-0 flex-1">
           {!vault ? (
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Opening the vault…</div>
@@ -493,7 +493,7 @@ export function VaultApp() {
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-              <Network className="size-8 text-[#e0a45a]" />
+              <Network className="size-8 text-primary" />
               <div className="font-serif text-2xl">No note is open</div>
               <p className="max-w-sm text-sm text-muted-foreground">Create the first one, or bring back the sample, to see how links gather into a graph.</p>
               <div className="flex gap-2">
@@ -505,18 +505,18 @@ export function VaultApp() {
             </div>
           )}
         </main>
-        <aside className="hidden w-80 shrink-0 border-l border-white/8 xl:block">{view === "note" ? links : null}</aside>
+        <aside className="hidden w-80 shrink-0 border-l border-border bg-sidebar xl:block">{view === "note" ? links : null}</aside>
       </div>
 
-      <nav className="grid h-14 shrink-0 grid-cols-4 border-t border-white/8 sm:hidden">
+      <nav className="grid h-14 shrink-0 grid-cols-4 border-t border-border bg-sidebar sm:hidden">
         <button type="button" className="text-xs" onClick={() => setNavOpen(true)}>List</button>
-        <button type="button" className={view === "note" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("note")}>Note</button>
-        <button type="button" className={view === "graph" ? "text-[#e0a45a]" : "text-xs"} onClick={() => setView("graph")}>Graph</button>
+        <button type="button" className={view === "note" ? "text-xs text-primary" : "text-xs text-muted-foreground"} onClick={() => setView("note")}>Note</button>
+        <button type="button" className={view === "graph" ? "text-xs text-primary" : "text-xs text-muted-foreground"} onClick={() => setView("graph")}>Graph</button>
         <button type="button" className="text-xs" onClick={() => setLinksOpen(true)}>Links</button>
       </nav>
 
       <Sheet open={navOpen} onOpenChange={setNavOpen}>
-        <SheetContent side="left" className="w-80 p-0">
+        <SheetContent side="left" className="w-80 bg-sidebar p-0 text-sidebar-foreground">
           <SheetHeader className="sr-only">
             <SheetTitle>Notes</SheetTitle>
           </SheetHeader>
@@ -524,7 +524,7 @@ export function VaultApp() {
         </SheetContent>
       </Sheet>
       <Sheet open={linksOpen} onOpenChange={setLinksOpen}>
-        <SheetContent side="right" className="w-full p-0 sm:max-w-sm">
+        <SheetContent side="right" className="w-full bg-sidebar p-0 text-sidebar-foreground sm:max-w-sm">
           <SheetHeader className="sr-only">
             <SheetTitle>Links</SheetTitle>
           </SheetHeader>
@@ -646,7 +646,7 @@ export function VaultApp() {
       />
 
       {toast && (
-        <div className="fixed bottom-16 left-1/2 z-50 max-w-sm -translate-x-1/2 rounded-full bg-[#f3efe4] px-3 py-1.5 text-center text-sm text-[#1c2118] shadow-lg">
+        <div className="fixed bottom-16 left-1/2 z-50 max-w-sm -translate-x-1/2 rounded-md bg-popover px-3 py-1.5 text-center text-sm text-popover-foreground shadow-lg ring-1 ring-border">
           {toast}
         </div>
       )}
@@ -657,9 +657,9 @@ export function VaultApp() {
 function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <circle cx="8" cy="17" r="3.1" fill="#8fbf6a" />
-      <circle cx="24" cy="8" r="3.1" fill="#e0a45a" />
-      <circle cx="23" cy="24" r="3.1" fill="#6eb0d4" />
+      <circle cx="8" cy="17" r="3.1" fill="#44cf6e" />
+      <circle cx="24" cy="8" r="3.1" fill="#a882ff" />
+      <circle cx="23" cy="24" r="3.1" fill="#53dfdd" />
       <path d="M10.6 15.6c3.2-1.2 6.2-5.2 10.2-6.4M11 18.2c3.4.7 6.2 3.6 8.8 5" stroke="currentColor" strokeWidth="1.4" fill="none" />
     </svg>
   )

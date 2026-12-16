@@ -55,7 +55,7 @@ function radiusOf(node: GraphNodeData) {
 
 function withAlpha(hex: string, alpha: number) {
   const h = hex.replace("#", "")
-  if (h.length !== 6) return `rgba(220,214,200,${alpha})`
+  if (h.length !== 6) return `rgba(218,218,218,${alpha})`
   const r = Number.parseInt(h.slice(0, 2), 16)
   const g = Number.parseInt(h.slice(2, 4), 16)
   const b = Number.parseInt(h.slice(4, 6), 16)
@@ -167,6 +167,28 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
     const { notes: graphNotes, settings: graphSettings, focusId: graphFocus } = propsRef.current
     let stopped = false
 
+    const theme = getComputedStyle(document.documentElement)
+    const pick = (name: string, fallback: string) => theme.getPropertyValue(name).trim() || fallback
+    const graphTheme = {
+      bgCenter: pick("--graph-bg-center", "#2e2e2e"),
+      bgEdge: pick("--graph-bg-edge", "#222222"),
+      dot: pick("--graph-dot", "rgba(255, 255, 255, 0.045)"),
+      line: pick("--graph-line", "rgba(218, 218, 218, 0.22)"),
+      lineDim: pick("--graph-line-dim", "rgba(218, 218, 218, 0.045)"),
+      lineHot: pick("--graph-line-hot", "rgba(218, 218, 218, 0.88)"),
+      nodeStroke: pick("--graph-node-stroke", "rgba(255, 255, 255, 0.32)"),
+      nodeInk: pick("--graph-node-ink", "#1c1c1c"),
+      select: pick("--graph-select", "#dadada"),
+      pin: pick("--graph-pin", "hsl(258 88% 66%)"),
+      label: pick("--graph-label", "#dadada"),
+      labelGhost: pick("--graph-label-ghost", "#999999"),
+      labelHalo: pick("--graph-label-halo", "rgba(28, 28, 28, 0.92)"),
+      minimap: pick("--graph-minimap", "rgba(28, 28, 28, 0.82)"),
+      minimapStroke: pick("--graph-minimap-stroke", "rgba(218, 218, 218, 0.16)"),
+      minimapNode: pick("--graph-minimap-node", "#a882ff"),
+      minimapView: pick("--graph-minimap-view", "rgba(218, 218, 218, 0.75)"),
+    }
+
     const measure = () => {
       const rect = host.getBoundingClientRect()
       bag.width = rect.width
@@ -208,8 +230,8 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
       const background = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.15, w / 2, h / 2, Math.max(w, h) * 0.75)
-      background.addColorStop(0, "#1c2118")
-      background.addColorStop(1, "#10130e")
+      background.addColorStop(0, graphTheme.bgCenter)
+      background.addColorStop(1, graphTheme.bgEdge)
       ctx.fillStyle = background
       ctx.fillRect(0, 0, w, h)
 
@@ -224,7 +246,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       const span = Math.max(viewRight - viewLeft, viewBottom - viewTop)
       if (span < 2400) {
         const step = 56
-        ctx.fillStyle = "rgba(232,226,210,0.045)"
+        ctx.fillStyle = graphTheme.dot
         const size = 1.15 / t.k
         for (let x = Math.floor(viewLeft / step) * step; x < viewRight; x += step) {
           for (let y = Math.floor(viewTop / step) * step; y < viewBottom; y += step) {
@@ -254,7 +276,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
-        ctx.strokeStyle = hot ? "rgba(232,196,130,0.92)" : dim ? "rgba(214,206,186,0.04)" : "rgba(214,206,186,0.26)"
+        ctx.strokeStyle = hot ? graphTheme.lineHot : dim ? graphTheme.lineDim : graphTheme.line
         ctx.lineWidth = (hot ? 1.7 : 1) / t.k
         ctx.setLineDash(link.kind === "note" ? [] : [3.2 / t.k, 3.4 / t.k])
         ctx.stroke()
@@ -319,10 +341,10 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
           ctx.fillStyle = node.color
           ctx.fill()
           ctx.lineWidth = 1 / t.k
-          ctx.strokeStyle = "rgba(255,250,240,0.38)"
+          ctx.strokeStyle = graphTheme.nodeStroke
           ctx.stroke()
           if (node.r >= 12 && t.k > 0.55 && ctx.globalAlpha > 0.4) {
-            ctx.fillStyle = "#1a1e14"
+            ctx.fillStyle = graphTheme.nodeInk
             ctx.font = `600 ${Math.min(11, node.r * 0.72) / t.k}px ${bag.font}`
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
@@ -333,12 +355,12 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
           ctx.beginPath()
           ctx.arc(node.x, node.y, node.r + 5.5 / t.k, 0, Math.PI * 2)
           ctx.lineWidth = 1.6 / t.k
-          ctx.strokeStyle = "#f4efe2"
+          ctx.strokeStyle = graphTheme.select
           ctx.setLineDash([])
           ctx.stroke()
         }
         if (node.pinned) {
-          ctx.fillStyle = "#e0a45a"
+          ctx.fillStyle = graphTheme.pin
           ctx.fillRect(node.x + node.r * 0.45, node.y - node.r - 3 / t.k, 2.4 / t.k, 2.4 / t.k)
         }
         ctx.globalAlpha = 1
@@ -362,9 +384,9 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         ctx.textAlign = "center"
         ctx.textBaseline = "top"
         ctx.lineWidth = 3.5 / t.k
-        ctx.strokeStyle = "rgba(12,14,10,0.92)"
+        ctx.strokeStyle = graphTheme.labelHalo
         ctx.strokeText(text, node.x, node.y + node.r + 4 / t.k)
-        ctx.fillStyle = node.kind === "ghost" ? "#b7b2a4" : "#f3efe4"
+        ctx.fillStyle = node.kind === "ghost" ? graphTheme.labelGhost : graphTheme.label
         ctx.fillText(text, node.x, node.y + node.r + 4 / t.k)
         ctx.globalAlpha = 1
       }
@@ -390,8 +412,8 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         const mh = 92
         const mx = w - mw - 14
         const my = h - mh - 16
-        ctx.fillStyle = "rgba(16,19,14,0.78)"
-        ctx.strokeStyle = "rgba(243,239,228,0.14)"
+        ctx.fillStyle = graphTheme.minimap
+        ctx.strokeStyle = graphTheme.minimapStroke
         ctx.lineWidth = 1
         ctx.beginPath()
         if (typeof ctx.roundRect === "function") ctx.roundRect(mx, my, mw, mh, 8)
@@ -403,7 +425,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         const scale = Math.min(sx, sy)
         const ox = mx + (mw - (maxX - minX) * scale) / 2
         const oy = my + (mh - (maxY - minY) * scale) / 2
-        ctx.fillStyle = "rgba(224,196,138,0.8)"
+        ctx.fillStyle = graphTheme.minimapNode
         for (const node of bag.nodes) {
           ctx.fillRect(ox + ((node.x ?? 0) - minX) * scale, oy + ((node.y ?? 0) - minY) * scale, 2.2, 2.2)
         }
@@ -415,7 +437,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         ctx.beginPath()
         ctx.rect(mx + 3, my + 3, mw - 6, mh - 6)
         ctx.clip()
-        ctx.strokeStyle = "rgba(243,239,228,0.7)"
+        ctx.strokeStyle = graphTheme.minimapView
         ctx.strokeRect(vx0, vy0, vx1 - vx0, vy1 - vy0)
         ctx.restore()
         bag.draw = draw
@@ -848,14 +870,14 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       ref={hostRef}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="relative h-full min-h-0 w-full overflow-hidden bg-[#10130e] outline-none"
+      className="relative h-full min-h-0 w-full overflow-hidden bg-background outline-none"
       aria-label="Note link graph"
     >
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none" />
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-1.5">
-            <div className="flex rounded-lg bg-[#1b1f18]/90 p-0.5 ring-1 ring-white/10 backdrop-blur">
+            <div className="flex rounded-lg bg-popover/95 p-0.5 ring-1 ring-border backdrop-blur">
               <Button size="sm" variant={settings.mode === "global" ? "default" : "ghost"} onClick={() => patch({ mode: "global" })}>
                 Whole graph
               </Button>
@@ -869,7 +891,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
               </Button>
             </div>
             {settings.mode === "local" && (
-              <div className="flex items-center gap-1 rounded-lg bg-[#1b1f18]/90 px-1.5 py-1 ring-1 ring-white/10 backdrop-blur">
+              <div className="flex items-center gap-1 rounded-lg bg-popover/95 px-1.5 py-1 ring-1 ring-border backdrop-blur">
                 <span className="px-1 text-xs text-muted-foreground">Depth</span>
                 {[1, 2, 3].map((depth) => (
                   <Button key={depth} size="icon-sm" variant={settings.depth === depth ? "secondary" : "ghost"} onClick={() => patch({ depth })}>
@@ -879,24 +901,24 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
               </div>
             )}
             {settings.mode === "local" && focus && (
-              <div className="max-w-56 truncate rounded-lg bg-[#1b1f18]/90 px-2.5 py-1.5 text-xs text-[#f3efe4] ring-1 ring-white/10">
+              <div className="max-w-56 truncate rounded-lg bg-popover/95 px-2.5 py-1.5 text-xs text-foreground ring-1 ring-border">
                 {focus.title}
               </div>
             )}
           </div>
           <div className="pointer-events-auto flex items-center gap-1">
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1.15)} aria-label="Zoom in">
+            <Button size="icon-sm" variant="outline" className="bg-popover/95" onClick={() => zoomBy(1.15)} aria-label="Zoom in">
               <Plus />
             </Button>
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={() => zoomBy(1 / 1.15)} aria-label="Zoom out">
+            <Button size="icon-sm" variant="outline" className="bg-popover/95" onClick={() => zoomBy(1 / 1.15)} aria-label="Zoom out">
               <Shrink />
             </Button>
-            <Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" onClick={fitNow} aria-label="Fit graph">
+            <Button size="icon-sm" variant="outline" className="bg-popover/95" onClick={fitNow} aria-label="Fit graph">
               <LocateFixed />
             </Button>
             <Popover>
               <PopoverTrigger
-                render={<Button size="icon-sm" variant="outline" className="bg-[#1b1f18]/90" aria-label="Graph settings" />}
+                render={<Button size="icon-sm" variant="outline" className="bg-popover/95" aria-label="Graph settings" />}
               >
                 <Settings2 />
               </PopoverTrigger>
@@ -976,7 +998,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                           key={folder || "none"}
                           type="button"
                           onClick={() => patch({ folders: toggleIn(settings.folders, folder) })}
-                          className={`rounded-full px-2 py-0.5 text-xs ring-1 ${active ? "bg-white/15 ring-white/30" : "ring-white/10"}`}
+                          className={`rounded-full px-2 py-0.5 text-xs ring-1 ${active ? "bg-white/15 ring-white/30" : "ring-border"}`}
                         >
                           <span className="mr-1 inline-block size-1.5 rounded-full" style={{ background: colorForFolder(folder) }} />
                           {folderLabel(folder)}
@@ -996,7 +1018,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
                             key={tag}
                             type="button"
                             onClick={() => patch({ tags: toggleIn(settings.tags, tag) })}
-                            className={`rounded-full px-2 py-0.5 text-xs ring-1 ${active ? "bg-white/15 ring-white/30" : "ring-white/10"}`}
+                            className={`rounded-full px-2 py-0.5 text-xs ring-1 ${active ? "bg-white/15 ring-white/30" : "ring-border"}`}
                           >
                             #{tag}
                           </button>
@@ -1024,7 +1046,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
         </div>
 
         <div className="flex items-end justify-between gap-2">
-          <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg bg-[#1b1f18]/85 px-2.5 py-1.5 text-xs text-[#d9d3c5] ring-1 ring-white/10 backdrop-blur">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg bg-popover/90 px-2.5 py-1.5 text-xs text-foreground ring-1 ring-border backdrop-blur">
             <span>{noteCount} {noteCount === 1 ? "note" : "notes"}</span>
             <span className="text-white/25">·</span>
             <span>{data.links.length} {data.links.length === 1 ? "link" : "links"}</span>
@@ -1034,7 +1056,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
             <span>{ghostCount} {ghostCount === 1 ? "ghost" : "ghosts"}</span>
           </div>
           {(settings.folders.length > 0 || settings.tags.length > 0) && (
-            <button type="button" className="pointer-events-auto rounded-lg bg-[#1b1f18]/90 px-2 py-1 text-xs ring-1 ring-white/10" onClick={() => patch({ folders: [], tags: [] })}>
+            <button type="button" className="pointer-events-auto rounded-lg bg-popover/95 px-2 py-1 text-xs ring-1 ring-border" onClick={() => patch({ folders: [], tags: [] })}>
               Clear filter
             </button>
           )}
@@ -1042,10 +1064,10 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       </div>
 
       {selected && (
-        <aside className="absolute top-16 right-3 z-20 w-[min(20rem,calc(100%-1.5rem))] rounded-xl bg-[#1c2118]/95 p-3 text-sm shadow-2xl ring-1 ring-white/10 backdrop-blur sm:top-14">
+        <aside className="absolute top-16 right-3 z-20 w-[min(20rem,calc(100%-1.5rem))] rounded-xl bg-popover/95 p-3 text-sm shadow-2xl ring-1 ring-border backdrop-blur sm:top-14">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="font-serif text-base leading-tight text-[#f6f1e6]">{selected.title}</div>
+              <div className="font-serif text-base leading-tight text-foreground">{selected.title}</div>
               <div className="mt-1 text-xs text-muted-foreground">
                 {selected.kind === "note" && (folderLabel(selected.folder) || "Note")}
                 {selected.kind === "ghost" && "Note not written yet"}
@@ -1058,11 +1080,11 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
               ×
             </button>
           </div>
-          {selected.excerpt && <p className="mt-2 line-clamp-3 text-[13px] leading-5 text-[#ddd6c6]">{selected.excerpt}</p>}
+          {selected.excerpt && <p className="mt-2 line-clamp-3 text-[13px] leading-5 text-muted-foreground">{selected.excerpt}</p>}
           {selected.tags.length > 0 && selected.kind === "note" && (
             <div className="mt-2 flex flex-wrap gap-1">
               {selected.tags.map((tag) => (
-                <button key={tag} type="button" className="rounded-full bg-white/5 px-2 py-0.5 text-xs" onClick={() => patch({ tags: [tag], mode: "global" })}>
+                <button key={tag} type="button" className="rounded-md px-1.5 py-0.5 text-xs text-primary hover:bg-muted" onClick={() => patch({ tags: [tag], mode: "global" })}>
                   #{tag}
                 </button>
               ))}
@@ -1099,7 +1121,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
 
       {data.nodes.length === 0 && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6">
-          <div className="pointer-events-auto max-w-sm rounded-xl bg-[#1c2118]/95 p-4 text-center ring-1 ring-white/10">
+          <div className="pointer-events-auto max-w-sm rounded-xl bg-popover/95 p-4 text-center ring-1 ring-border">
             <div className="font-serif text-lg">The graph is empty</div>
             <p className="mt-1 text-sm text-muted-foreground">
               {settings.mode === "local" && !focus
@@ -1114,7 +1136,7 @@ export function GraphCanvas({ notes, focusId, query, settings, onSettings, onOpe
       )}
 
       {hint && data.nodes.length > 0 && (
-        <div className="pointer-events-auto absolute top-16 left-1/2 z-20 w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-xl bg-[#1c2118]/95 px-3 py-2 text-center text-xs text-[#ddd6c6] ring-1 ring-white/10">
+        <div className="pointer-events-auto absolute top-16 left-1/2 z-20 w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-xl bg-popover/95 px-3 py-2 text-center text-xs text-muted-foreground ring-1 ring-border">
           Drag nodes, scroll to zoom, hover to light up neighbors. Double-click opens a note.
           <button
             type="button"

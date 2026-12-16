@@ -51,38 +51,56 @@
 
 :root,
 .dark {
-  --background: oklch(0.18 0.014 105);
-  --foreground: oklch(0.94 0.018 95);
-  --card: oklch(0.22 0.014 105);
-  --card-foreground: oklch(0.94 0.018 95);
-  --popover: oklch(0.24 0.016 105);
-  --popover-foreground: oklch(0.94 0.018 95);
-  --primary: oklch(0.8 0.11 78);
-  --primary-foreground: oklch(0.22 0.03 75);
-  --secondary: oklch(0.28 0.014 105);
-  --secondary-foreground: oklch(0.94 0.018 95);
-  --muted: oklch(0.27 0.012 105);
-  --muted-foreground: oklch(0.74 0.02 95);
-  --accent: oklch(0.32 0.02 105);
-  --accent-foreground: oklch(0.96 0.015 95);
-  --destructive: oklch(0.68 0.16 28);
-  --border: oklch(0.94 0.02 95 / 12%);
-  --input: oklch(0.94 0.02 95 / 16%);
-  --ring: oklch(0.8 0.11 78);
-  --chart-1: oklch(0.78 0.12 145);
-  --chart-2: oklch(0.8 0.11 78);
-  --chart-3: oklch(0.74 0.08 230);
-  --chart-4: oklch(0.74 0.08 15);
-  --chart-5: oklch(0.74 0.08 310);
+  /* Obsidian default dark: neutral base ramp, accent hsl(258 88% 66%). */
+  --background: #2e2e2e;
+  --foreground: #dadada;
+  --card: #333333;
+  --card-foreground: #dadada;
+  --popover: #333333;
+  --popover-foreground: #dadada;
+  --primary: hsl(258 88% 66%);
+  --primary-foreground: #ffffff;
+  --secondary: #3a3a3a;
+  --secondary-foreground: #dadada;
+  --muted: #383838;
+  --muted-foreground: #999999;
+  --accent: #3f3f3f;
+  --accent-foreground: #dadada;
+  --destructive: #fb464c;
+  --border: #3f3f3f;
+  --input: #3f3f3f;
+  --ring: hsl(258 88% 66%);
+  --chart-1: #a882ff;
+  --chart-2: #44cf6e;
+  --chart-3: #53dfdd;
+  --chart-4: #e9973f;
+  --chart-5: #fa99cd;
   --radius: 0.7rem;
-  --sidebar: oklch(0.2 0.014 105);
-  --sidebar-foreground: oklch(0.94 0.018 95);
-  --sidebar-primary: oklch(0.8 0.11 78);
-  --sidebar-primary-foreground: oklch(0.22 0.03 75);
-  --sidebar-accent: oklch(0.28 0.016 105);
-  --sidebar-accent-foreground: oklch(0.96 0.015 95);
-  --sidebar-border: oklch(0.94 0.02 95 / 12%);
-  --sidebar-ring: oklch(0.8 0.11 78);
+  --sidebar: #282828;
+  --sidebar-foreground: #dadada;
+  --sidebar-primary: hsl(258 88% 66%);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3a3a3a;
+  --sidebar-accent-foreground: #dadada;
+  --sidebar-border: #3f3f3f;
+  --sidebar-ring: hsl(258 88% 66%);
+  --graph-bg-center: #2e2e2e;
+  --graph-bg-edge: #222222;
+  --graph-dot: rgba(255, 255, 255, 0.045);
+  --graph-line: rgba(218, 218, 218, 0.22);
+  --graph-line-dim: rgba(218, 218, 218, 0.045);
+  --graph-line-hot: rgba(218, 218, 218, 0.88);
+  --graph-node-stroke: rgba(255, 255, 255, 0.32);
+  --graph-node-ink: #1c1c1c;
+  --graph-select: #dadada;
+  --graph-pin: hsl(258 88% 66%);
+  --graph-label: #dadada;
+  --graph-label-ghost: #999999;
+  --graph-label-halo: rgba(28, 28, 28, 0.92);
+  --graph-minimap: rgba(28, 28, 28, 0.82);
+  --graph-minimap-stroke: rgba(218, 218, 218, 0.16);
+  --graph-minimap-node: #a882ff;
+  --graph-minimap-view: rgba(218, 218, 218, 0.75);
   color-scheme: dark;
 }
 
@@ -102,7 +120,11 @@
     overflow: hidden;
   }
   ::selection {
-    background: oklch(0.8 0.11 78 / 35%);
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  textarea,
+  input {
+    caret-color: var(--primary);
   }
 }
 
@@ -110,7 +132,7 @@
   font-family: var(--font-serif), ui-serif, Georgia, serif;
   font-size: 1.05rem;
   line-height: 1.7;
-  color: oklch(0.93 0.015 95);
+  color: var(--foreground);
 }
 .md > :first-child {
   margin-top: 0;
@@ -135,35 +157,43 @@
 .md ol { padding-left: 1.2rem; }
 .md ul { list-style: disc; }
 .md ol { list-style: decimal; }
-.md a { color: var(--primary); text-underline-offset: 3px; }
+.md a,
 .md .wiki,
 .md .tag-pill {
   color: var(--primary);
+  text-underline-offset: 2px;
+}
+.md a,
+.md .wiki { text-decoration: underline; }
+.md .wiki,
+.md .tag-pill {
   background: transparent;
   cursor: pointer;
 }
 .md .wiki-missing {
-  color: oklch(0.75 0.02 95);
-  border-bottom: 1px dashed oklch(0.75 0.02 95);
+  color: var(--primary);
+  opacity: 0.65;
+  text-decoration-style: dashed;
 }
 .md .tag-pill {
-  border-radius: 999px;
-  padding: 0 0.35rem;
-  background: oklch(0.8 0.11 78 / 12%);
+  text-decoration: none;
+  border-radius: 0.25rem;
+  padding: 0 0.2rem;
 }
 .md code {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.88em;
 }
 .md :not(pre) > code {
-  border-radius: 0.3rem;
-  background: oklch(1 0 0 / 6%);
+  border-radius: 0.25rem;
+  background: #333333;
   padding: 0.05rem 0.3rem;
 }
 .md pre {
   overflow: auto;
-  border-radius: 0.7rem;
-  background: oklch(0.14 0.01 105);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: #212121;
   padding: 0.8rem 1rem;
 }
 .md blockquote {
@@ -176,4 +206,7 @@
 .md th,
 .md td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; text-align: left; }
 .md img { max-width: 100%; border-radius: 0.7rem; }
-.md input[type="checkbox"] { margin-right: 0.4rem; }
+.md input[type="checkbox"] {
+  margin-right: 0.4rem;
+  accent-color: var(--primary);
+}
